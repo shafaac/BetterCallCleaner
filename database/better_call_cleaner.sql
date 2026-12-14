@@ -1,0 +1,42 @@
+CREATE DATABASE IF NOT EXISTS better_call_cleaner
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE better_call_cleaner;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS orders (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    nama VARCHAR(120) NOT NULL,
+    whatsapp VARCHAR(25) NOT NULL,
+    jumlah_ukuran VARCHAR(255) NOT NULL,
+    tanggal_pemesanan DATE NOT NULL,
+    waktu_layanan VARCHAR(40) NOT NULL,
+    alamat TEXT NOT NULL,
+    metode_pembayaran ENUM('Debit','QRIS') NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'Menunggu Konfirmasi',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS order_services (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT UNSIGNED NOT NULL,
+    service_code VARCHAR(20) NOT NULL,
+    service_name VARCHAR(50) NOT NULL,
+    CONSTRAINT fk_services_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS order_photos (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT UNSIGNED NOT NULL,
+    file_name VARCHAR(255) NOT NULL,
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_photos_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

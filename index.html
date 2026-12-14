@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Better Call Cleaner</title>
+    <!-- untuk nama font nya -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-zelda">
+
+    <!--Halaman login-->
+    <section id="login">
+        <main class="login">
+
+            <section class="login__intro">
+                <p class="brand">Better Call Cleaner</p>
+                <h1>Selamat datang</h1>
+                <p class="intro-text">Masuk dengan akun Anda untuk melanjutkan ke website.</p>
+            </section>
+
+            <section class="login__panel">
+                <form class="form" id="login-form" autocomplete="off">
+                    <h2>Masuk</h2>
+
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" type="text" placeholder=" " required autofocus>
+                        <p class="error">Username salah. Silakan ulangi.</p>
+                        <p class="ok">Username benar.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" placeholder=" " required>
+                        <p class="error">Password salah. Silakan ulangi.</p>
+                        <p class="ok">Password benar.</p>
+                    </div>
+
+                    <button class="btn next" id="btn-login" type="submit">Next</button>
+                </form>
+            </section>
+
+        </main>
+    </section>
+
+    <!-- Halaman Bagian Konfirmasi-->
+    <section class="view" id="konfirmasi">
+        <div class="konfirm-page">
+            <div class="konfirm-card">
+                <h1>Terima Kasih Atas<br>Pesanan Anda!</h1>
+                <!-- Isi pesan otomatis dibuat oleh script.js saat tombol ditekan -->
+                <a class="button-wa" id="btn-wa" href="https://wa.me/6281226644597" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i><span>Hubungi Kami Via Whatsapp<br>Untuk Invoice</span>
+                </a>
+                <p>Data Anda Aman</p>
+
+                <!-- Tombol Kembali (sebelum formulir) -->
+                <p style="margin-top:20px">
+                    <a class="button-kembali" href="#pemesanan">
+                        <i class="fa-solid fa-left-long">
+                            Kembali
+                        </i>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!--Halaman bagian pemesanan-->
+    <section class="view" id="pemesanan">
+        <div class="order-page">
+            <!--tombol kembali ke halaman utama-->
+            <a class="button-kembali" href="#beranda">
+                <i class="fa-solid fa-left-long">Kembali ke beranda</i>
+            </a>
+            <h1>Pesan Sekarang</h1>
+            <p>Isi formulir berikut untuk pesan layanan kebersihan</p>
+            <div class="garis"></div>
+
+            <div class="order-card">
+                <!-- Bagian kiri (formulir) -->
+
+                <aside class="panel-kiri">
+
+                    <span class="tag">BETTER CALL CLEANER</span>
+
+                    <h2>Layanan Kebersihan Profesional Untuk Anda</h2>
+
+                    <p>
+                        Kami siap membantu membersihkan sofa, karpet, kursi, dan
+                        boneka anda dengan peralatan modern dan tenaga ahli.
+                    </p>
+
+                    <div class="daftar-keunggulan">
+
+                        <div class="Keunggulan-formulir">
+                            <i class="fa-solid fa-shield-heart"></i>
+                            <div>
+                                <b>Aman dan terpercaya</b>
+                                <small>Aman untuk keluarga dan hewan peliharaan.</small>
+                            </div>
+                        </div>
+
+                        <div class="Keunggulan-formulir">
+                            <i class="fa-solid fa-business-time"></i>
+                            <div>
+                                <b>Jadwal fleksibel</b>
+                                <small>Pilih tanggal dan waktu sesuai kebutuhan anda.</small>
+                            </div>
+                        </div>
+
+                        <div class="Keunggulan-formulir">
+                            <i class="fa-solid fa-square-poll-vertical"></i>
+                            <div>
+                                <b>Hasil Maksimal</b>
+                                <small>Bersih menyeluruh, wangi, dan memuaskan.</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <img src="images/vacuumsofa.webp" alt="Sofa dibersihkan">
+
+                </aside>
+
+
+                <!-- Isi dari halaman formulir -->
+
+                <div class="isi-formulir">
+
+                    <h3>Formulir Pemesanan</h3>
+
+                    <p class="sub">
+                        Lengkapi data berikut agar kami dapat memproses pesanan anda.
+                    </p>
+
+                    <form id="order-form" enctype="multipart/form-data">
+
+                        <div class="grid2">
+
+                            <div class="field-order">
+                                <label class="lbl">Nama Lengkap</label>
+                                <input class="input" id="input-nama" name="nama" type="text" placeholder="Masukkan nama anda" required>
+                            </div>
+
+                            <div class="field-order">
+                                <label class="lbl">Nomor Whatsapp</label>
+                                <input class="input" id="input-wa" name="wa" type="tel" placeholder="08xxxxxxxxxx" required>
+                            </div>
+
+                            <div class="field-order full">
+                                <label class="lbl">
+                                    Pilih Jenis Layanan (Boleh lebih dari satu)
+                                </label>
+
+                                <div class="pilih-layanan">
+                                    <label><input type="checkbox" name="layanan[]" value="sofa"><span>Cuci
+                                            Sofa</span></label>
+                                    <label><input type="checkbox" name="layanan[]" value="karpet"><span>Cuci
+                                            Karpet</span></label>
+                                    <label><input type="checkbox" name="layanan[]" value="kursi"><span>Cuci
+                                            Kursi</span></label>
+                                    <label><input type="checkbox" name="layanan[]" value="boneka"><span>Cuci
+                                            Boneka</span></label>
+                                </div>
+                            </div>
+
+                            <div class="field-order">
+                                <label class="lbl">Jumlah atau Ukuran</label>
+                                <input class="input" id="input-jumlah" name="jumlah" type="text" placeholder="Contoh: sofa 3 dudukan dan karpet 8x8" required>
+                            </div>
+
+                            <div class="field-order">
+                                <label class="lbl">Tanggal Pemesanan</label>
+                                <input class="input" id="input-tanggal" name="tanggal" type="date" required>
+                            </div>
+
+                            <div class="field-order">
+                                <label class="lbl">Waktu Layanan</label>
+                                <select class="input" id="input-waktu" name="waktu" required>
+                                    <option value="">-- Pilih Waktu --</option>
+                                    <option>08.00-Selesai</option>
+                                    <option>09.00-Selesai</option>
+                                    <option>10.00-Selesai</option>
+                                    <option>11.00-Selesai</option>
+                                    <option>12.00-Selesai</option>
+                                    <option>13.00-Selesai</option>
+                                    <option>14.00-Selesai</option>
+                                    <option>15.00-Selesai</option>
+                                    <option>16.00-Selesai</option>
+                                    <option>17.00-Selesai</option>
+                                </select>
+                            </div>
+
+                            <div class="field-order upload-field">
+                                <label class="lbl">Unggah Foto Kondisi</label>
+                                <label class="upload">
+                                    <i class="fa-solid fa-camera"></i>
+                                    Kirim foto kondisi sofa/karpet/kursi/boneka (Opsional)
+                                    <input type="file" id="input-foto" name="foto[]" accept="image/jpeg,image/png,image/webp" multiple>
+                                </label>
+                            </div>
+
+                            <div class="field-order">
+                                <label class="lbl">Alamat Lengkap</label>
+                                <textarea class="input" id="input-alamat" name="alamat" required
+                                    placeholder="Nama jalan, Nomor rumah, Kecamatan, dan Kota"></textarea>
+                            </div>
+
+                            <div class="field-order">
+                                <label class="lbl">Pilih Pembayaran</label>
+                                <select class="input" id="input-pembayaran" name="pembayaran" required>
+                                    <option value="">-- Pilih Pembayaran --</option>
+                                    <option>Debit</option>
+                                    <option>QRIS</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <br>
+
+                        <!-- script.js memeriksa formulir lalu pindah ke #konfirmasi -->
+                        <button class="button-kirim" id="btn-kirim" type="submit">
+                            <i class="fa-solid fa-circle-arrow-right"></i>
+                            Pesan Sekarang
+                        </button>
+
+                        <p class="aman">
+                            <i class="fa-solid fa-lock"></i>
+                            Data Anda Aman dan Hanya Digunakan Untuk Keperluan Pemesanan.
+                        </p>
+                    </form>
+                </div>
+        </div>
+    </section>
+
+    <!-- beranda depan -->
+    <div class="home" id="beranda">
+        <!-- untuk navbar-->
+        <header>
+            <div class="logo">BETTER CALL CLEANER</div>
+            <nav>
+                <a href="#beranda">Beranda</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#tentang">Tentang Kami</a>
+                <a href="#cara-pesan">Cara Pesan</a>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1>Bersih Total,<br>Hidup Lebih Nyaman</h1>
+            <p>Better Call Cleaner siap membersihkan sofa, karpet, kursi,
+                dan boneka kesayangan kamu dengan hasil yang maksimal
+            </p>
+            <div class="hero-ikon">
+                <div><i class="fa-solid fa-hand-sparkles">Bersih Maksimal</i></div>
+                <div><i class="fa-solid fa-hand-sparkles">Aman dan Ramah Lingkungan</i></div>
+                <div><i class="fa-solid fa-hand-sparkles">Cepat dan Tepat Waktu</i></div>
+            </div>
+            <a class="button-outline" href="#footer">Pesan Sekarang</a>
+        </section>
+
+        <!-- Tentang kami (4 navbar) -->
+        <section class="tentang" id="tentang">
+            <h2>Tentang Kami</h2>
+            <p>BETTER CALL CLEANER adalah layanan jasa kebersihan profesional yang menyediakan berbagai layanan
+                pencucian sofa, karpet, kursi, dan boneka. Kami hadir untuk membantu menjaga kebersihan dan kenyamanan
+                rumah Anda dengan hasil pembersihan yang maksimal. Didukung oleh tenaga kerja terampil dan peralatan
+                modern, kami berkomitmen memberikan pelayanan yang ramah, jujur, dan berkualitas. <br>
+                Kami juga mengutamakan kepuasan pelanggan melalui proses pemesanan yang mudah, harga yang transparan,
+                serta jadwal layanan yang fleksibel. Dengan memperhatikan kualitas dan kebutuhan setiap pelanggan,
+                BETTER CALL CLEANER siap menjadi solusi praktis dan terpercaya untuk menciptakan lingkungan rumah yang
+                lebih bersih, segar, dan nyaman.
+            </p>
+
+            <div class="poin">
+                <div>
+                    <h4>Tim Profesional</h4><small>Terlatih &amp; berpengalaman</small>
+                </div>
+                <div>
+                    <h4>Peralatan Modern</h4><small>Maksimal &amp; efisien</small>
+                </div>
+                <div>
+                    <h4>Hasil Berkualitas</h4><small>Mengutamakan kebersihan &amp; hasil maksimal</small>
+                </div>
+                <div>
+                    <h4>Kepuasan Pelanggan</h4><small>Kenyamanan dan kepuasan pelanggan menjadi prioritas</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Layanan (Halaman utama)-->
+        <div class="layanan-judul" id="layanan"><small>Katalog Layanan</small>
+            <h2>Layanan Kebersihan Kami</h2>
+        </div>
+        <section class="layanan">
+            <div class="kartu-wrap">
+                <article class="kartu">
+                    <img src="images/vacuumsofa1.jpg" alt="Layanan cuci sofa">
+                    <div>
+                        <h3>Cuci Sofa</h3>
+                        <p>Membersihkan debu dan noda agar sofa kembali segar dan nyaman digunakan.</p>
+                        <span class="harga-mulai">Harga mulai dari<strong>Rp80.000</strong></span>
+                        <ul class="rincian-harga">
+                            <li><span>Sofa 1 dudukan</span><span>Rp80.000</span></li>
+                            <li><span>Sofa 3 dudukan</span><span>Rp240.000</span></li>
+                            <li><span>Sofa 6 dudukan</span><span>Rp480.000</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="kartu">
+                    <img src="images/vacuumkarpet.jpg" alt="Layanan cuci karpet">
+                    <div>
+                        <h3>Cuci Karpet</h3>
+                        <p>Membantu mengangkat debu dan kotoran dari karpet untuk ruangan yang lebih nyaman.</p>
+                        <span class="harga-mulai">Harga mulai dari<strong>Rp30.000</strong></span>
+                        <ul class="rincian-harga">
+                            <li><span>Karpet kecil (2 m²)</span><span>Rp30.000</span></li>
+                            <li><span>Karpet sedang (4 m²)</span><span>Rp60.000</span></li>
+                            <li><span>Karpet besar (6 m²)</span><span>Rp90.000</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="kartu">
+                    <img src="images/vacuumkursi.webp" alt="Layanan cuci kursi">
+                    <div>
+                        <h3>Cuci Kursi</h3>
+                        <p>Membersihkan permukaan kursi dari noda dan kotoran yang menempel.</p>
+                        <span class="harga-mulai">Harga mulai dari<strong>Rp30.000</strong></span>
+                        <ul class="rincian-harga">
+                            <li><span>Kursi makan</span><span>Rp30.000</span></li>
+                            <li><span>Kursi kerja</span><span>Rp40.000</span></li>
+                            <li><span>Kursi berlengan</span><span>Rp50.000</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="kartu">
+                    <img src="images/cuciboneka.jpg" alt="Layanan cuci boneka">
+                    <div>
+                        <h3>Cuci Boneka</h3>
+                        <p>Perawatan boneka untuk membantu menghilangkan debu dan membuatnya kembali segar.</p>
+                        <span class="harga-mulai">Harga mulai dari<strong>Rp20.000</strong></span>
+                        <ul class="rincian-harga">
+                            <li><span>Ukuran kecil</span><span>Rp20.000</span></li>
+                            <li><span>Ukuran sedang</span><span>Rp30.000</span></li>
+                            <li><span>Ukuran besar</span><span>Rp45.000</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <div class="katalog-catatan"><strong>Catatan :</strong> Agar lebih jelas. Saat anda mengisi formulir, anda bisa menambahkan di catatan contohnya seperti 'sofa 4 dudukan'</div>
+
+        <!-- Cara Pemesanan (di halaman utama) -->
+        <div class="cara-judul" id="cara-pesan"><small>CARA PEMESANAN</small>
+            <h2>MUDAH DAN CEPAT</h2>
+        </div>
+        <section class="cara">
+            <div>
+                <div class="ikon"><i class="fa-solid fa-scroll"></i></div>
+                <div class="no">1</div>
+                <h4>Pilih Layanan</h4>
+                <p>Pilih layanan yang anda butuhkan</p>
+            </div>
+            <div>
+                <div class="ikon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div class="no">2</div>
+                <h4>Isi Data dan Alamat</h4>
+                <p>Isi data dan alamat penjemputan dengan benar</p>
+            </div>
+            <div>
+                <div class="ikon"><i class="fa-solid fa-file-circle-check"></i></div>
+                <div class="no">3</div>
+                <h4>Konfirmasi Pesanan dan Pembayaran</h4>
+                <p>Periksa kembali pesanan anda lalu konfirmasi pemesanan anda.</p>
+            </div>
+            <div>
+                <div class="ikon"><i class="fa-solid fa-square-check"></i></div>
+                <div class="no">4</div>
+                <h4>Layanan Dikerjakan</h4>
+                <p>Kami datang tepat waktu dan memersihkan dengan maksimal.</p>
+            </div>
+        </section>
+
+        <!-- Alasan memilih kami/ulasan dari pelanggan -->
+        <section class="alasan">
+            <small>KENAPA MEMILIH KAMI?</small>
+            <h2>Alasan Banyak Pelanggan Percaya Pada Better Call Cleaner</h2>
+            <p>Kami bukan sekadar membersihkan, tapi memberikan kenyamanan dan kepuasan untuk setiap pelanggan</p>
+            <div class="alasan-list">
+                <div><span><i class="fa-solid fa-user-tie"></i></span><b>Tenaga Profesional dan Berpengalaman</b>Tim
+                    kami
+                    terlatih dan berpengalaman
+                    dibidangnya.</div>
+                <div><span><i class="fa-solid fa-building-shield"></i></span><b>Produk Aman dan Ramah
+                        Lingkungan</b>Aman
+                    untuk keluarga, hewan peliharaan, dan
+                    lingkungan.</div>
+                <div><span><i class="fa-solid fa-tags"></i></span><b>Harga Transparan</b>Tidak ada biaya tersembunyi.
+                    Semua
+                    jelas sejak awal.</div>
+                <div><span><i class="fa-solid fa-alarm-clock"></i></span><b>Tepat Waktu</b>Kami menghargai waktu Anda
+                    dan
+                    datang sesuai jadwal.</div>
+                <div><span><i class="fa-solid fa-star"></i></span><b>Hasil Maksimal</b>Bersih, rapi, dan memuaskan.
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div>
+                <h4>BETTER CALL CLEANER</h4>
+                <p>Solusi kebersihan barang Anda. Bersih, wangi, senat, dan nyaman</p>
+            </div>
+            <div>
+                <h4>Layanan</h4>
+                <a href="#beranda">Beranda</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#tentang">Tentang Kami</a>
+                <a href="#cara-pesan">Cara Pesan</a>
+            </div>
+            <div class="footer-cta">
+                <strong>BETTER CALL CLEANER</strong>
+                <!-- Tombol Order Now: menuju halaman pemesanan -->
+                <a class="button-order" href="#pemesanan">Order Now <i class="fa-solid fa-circle-right"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

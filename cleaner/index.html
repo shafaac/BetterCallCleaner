@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Better Call Cleaner – Panel Petugas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><span>🧴</span> Better Call Cleaner</div>
+  <nav id="nav"></nav>
+  <button class="lo" id="lo">⎋ Logout</button>
+</aside>
+
+<main id="main">
+  <div class="eyebrow" id="eb">PETUGAS</div>
+  <h1 id="ttl"></h1><p class="sub" id="sb"></p>
+
+  <section id="v-dashboard">
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="ch"><div><h2>Jadwal Terdekat</h2><p>3 pekerjaan berikutnya.</p></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Status</th></tr></thead>
+        <tbody id="near"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="v-jadwal" hidden>
+    <div class="card">
+      <div class="ch">
+        <div><h2>Jadwal Pelanggan</h2><p>Maksimal 10 pelanggan per halaman. Geser halaman untuk melihat berikutnya.</p></div>
+        <button class="btn p" id="add">+ Simulasi pesanan baru</button>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>ID</th><th>Nama Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tb-jadwal"></tbody>
+      </table></div>
+      <div class="pg" id="pg-jadwal"></div>
+    </div>
+  </section>
+
+  <section id="v-riwayat" hidden>
+    <div class="card">
+      <div class="ch"><div><h2>Pekerjaan Selesai</h2><p>Maksimal 10 per halaman.</p></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>ID</th><th>Nama Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tb-riwayat"></tbody>
+      </table></div>
+      <div class="pg" id="pg-riwayat"></div>
+    </div>
+  </section>
+
+  <section id="v-profil" hidden>
+    <div class="card"><div class="form">
+      <label>Nama<input id="p-n"></label>
+      <label>No. HP<input id="p-h"></label>
+      <label>Email<input id="p-e" type="email"></label>
+      <label>Area Kerja<input id="p-a"></label>
+      <div><button class="btn p" id="p-s">Simpan Profil</button></div>
+    </div></div>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="ov" id="out"><div class="md out"><h1>Anda sudah logout</h1><p class="sub">Sampai jumpa lagi!</p><button class="btn p" id="back">Masuk Kembali</button></div></div>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,24 +10,18 @@
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body class="font-zelda">
-
     <!--Halaman login-->
     <section class="view" id="login">
         <main class="login">
-
             <section class="login__intro">
                 <p class="brand">Better Call Cleaner</p>
                 <h1>Selamat Datang, silahkan login</h1>
                 <p class="intro-text">Masuk dengan akun Anda untuk melanjutkan ke Formulir Pemesanan.</p>
             </section>
-
             <section class="login__panel">
-               
 <form class="form" id="form-login" autocomplete="off">
     <h2>Masuk</h2>
-
     <div class="field">
         <label for="username">Username</label>
         <input
@@ -41,7 +34,6 @@
         <p class="error">Username atau password salah.</p>
         <p class="ok">Login berhasil.</p>
     </div>
-
     <div class="field">
         <label for="password">Password</label>
         <input
@@ -52,7 +44,6 @@
             required
         >
     </div>
-
     <button class="btn next" type="submit" id="btn-login">
         Next
     </button>
@@ -61,12 +52,9 @@
     <a href="#daftar">Daftar sekarang</a>
 </p>
 </form>
-
             </section>
-
         </main>
     </section>
-
 <!-- HALAMAN DAFTAR AKUN -->
 <section class="view" id="daftar">
     <main class="login">
@@ -77,11 +65,9 @@
                 Daftar untuk mulai menggunakan layanan kami.
             </p>
         </section>
-
         <section class="login__panel">
             <form class="form" id="form-register">
                 <h2>Daftar Pelanggan</h2>
-
                 <div class="field">
                     <label for="register-username">Username</label>
                     <input
@@ -92,7 +78,6 @@
                         required
                     >
                 </div>
-
                 <div class="field">
                     <label for="register-password">Password</label>
                     <input
@@ -104,11 +89,9 @@
                         required
                     >
                 </div>
-
                 <button class="btn next" type="submit" id="btn-register">
                     Daftar
                 </button>
-
                 <p style="text-align:center; margin-top:20px;">
                     Sudah punya akun?
                     <a href="#login">Login</a>
@@ -117,8 +100,6 @@
         </section>
     </main>
 </section>
-
-
     <!-- Halaman Bagian Konfirmasi-->
     <section class="view" id="konfirmasi">
         <div class="konfirm-page">
@@ -130,7 +111,6 @@
     <span>Hubungi Kami Via Whatsapp<br>Untuk Invoice</span>
 </a>
                 <p>Data Anda Aman</p>
-
                 <!-- Tombol Kembali (sebelum formulir) -->
                 <p style="margin-top:20px">
                     <a class="button-kembali" href="#pemesanan">
@@ -142,7 +122,6 @@
             </div>
         </div>
     </section>
-
     <!--Halaman bagian pemesanan-->
     <section class="view" id="pemesanan">
         <div class="order-page">
@@ -154,23 +133,16 @@
     Riwayat Pemesanan
 </a>
             <div class="garis"></div>
-
             <div class="order-card">
                 <!-- Bagian kiri (formulir) -->
-
                 <aside class="panel-kiri">
-
                     <span class="tag">BETTER CALL CLEANER</span>
-
                     <h2>Layanan Kebersihan Profesional Untuk Anda</h2>
-
                     <p>
                         Kami siap membantu membersihkan sofa, karpet, kursi, dan
                         boneka anda dengan peralatan modern dan tenaga ahli.
                     </p>
-
                     <div class="daftar-keunggulan">
-
                         <div class="Keunggulan-formulir">
                             <i class="fa-solid fa-shield-heart"></i>
                             <div>
@@ -178,7 +150,6 @@
                                 <small>Aman untuk keluarga dan hewan peliharaan.</small>
                             </div>
                         </div>
-
                         <div class="Keunggulan-formulir">
                             <i class="fa-solid fa-business-time"></i>
                             <div>
@@ -186,7 +157,6 @@
                                 <small>Pilih tanggal dan waktu sesuai kebutuhan anda.</small>
                             </div>
                         </div>
-
                         <div class="Keunggulan-formulir">
                             <i class="fa-solid fa-square-poll-vertical"></i>
                             <div>
@@ -194,68 +164,48 @@
                                 <small>Bersih menyeluruh, wangi, dan memuaskan.</small>
                             </div>
                         </div>
-
                     </div>
-
                     <img src="images/vacuumsofa.webp" alt="Sofa dibersihkan">
-
                 </aside>
-
-
                 <!-- Isi dari halaman formulir -->
-
                 <div class="isi-formulir">
-
                     <h3>Formulir Pemesanan</h3>
-
                     <p class="sub">
                         Lengkapi data berikut agar kami dapat memproses pesanan anda.
                     </p>
-
-
 <form id="order-form" enctype="multipart/form-data">
-
     <div class="grid2">
-
         <div class="field-order">
             <label class="lbl">Nama Lengkap</label>
             <input class="input" id="input-nama" name="nama"
                 type="text" placeholder="Masukkan nama anda" required>
         </div>
-
         <div class="field-order">
             <label class="lbl">Nomor Whatsapp</label>
             <input class="input" id="input-wa" name="wa"
                 type="tel" placeholder="08xxxxxxxxxx" required>
         </div>
-
-        
 <div class="field-order full">
     <label class="lbl">Pilih Jenis Layanan</label>
-
     <div class="pilih-layanan">
         <label>
             <input type="checkbox" name="layanan[]" value="sofa">
             <span>Cuci Sofa</span>
         </label>
-
         <label>
             <input type="checkbox" name="layanan[]" value="karpet">
             <span>Cuci Karpet</span>
         </label>
-
         <label>
             <input type="checkbox" name="layanan[]" value="kursi">
             <span>Cuci Kursi</span>
         </label>
-
         <label>
             <input type="checkbox" name="layanan[]" value="boneka">
             <span>Cuci Boneka</span>
         </label>
     </div>
 </div>
-
 <div class="field-order">
     <label class="lbl">Ukuran Sofa</label>
     <select class="input" id="ukuran-sofa" name="ukuran[sofa]">
@@ -265,7 +215,6 @@
         <option value="sofa_6">6 Dudukan - Rp480.000</option>
     </select>
 </div>
-
 <div class="field-order">
     <label class="lbl">Ukuran Karpet</label>
     <select class="input" id="ukuran-karpet" name="ukuran[karpet]">
@@ -275,7 +224,6 @@
         <option value="karpet_6">Besar (6m²) - Rp90.000</option>
     </select>
 </div>
-
 <div class="field-order">
     <label class="lbl">Jenis Kursi</label>
     <select class="input" id="ukuran-kursi" name="ukuran[kursi]">
@@ -285,7 +233,6 @@
         <option value="kursi_berlengan">Kursi Berlengan - Rp50.000</option>
     </select>
 </div>
-
 <div class="field-order">
     <label class="lbl">Ukuran Boneka</label>
     <select class="input" id="ukuran-boneka" name="ukuran[boneka]">
@@ -295,14 +242,11 @@
         <option value="boneka_besar">Besar - Rp45.000</option>
     </select>
 </div>
-
-
         <div class="field-order">
             <label class="lbl">Tanggal Pemesanan</label>
             <input class="input" id="input-tanggal" name="tanggal"
                 type="date" required>
         </div>
-
         <div class="field-order">
             <label class="lbl">Waktu Layanan</label>
             <select class="input" id="input-waktu" name="waktu" required>
@@ -319,7 +263,6 @@
                 <option value="17.00-Selesai">17.00-Selesai</option>
             </select>
         </div>
-
         <div class="field-order upload-field">
             <label class="lbl">Unggah Foto Kondisi</label>
             <label class="upload">
@@ -329,14 +272,12 @@
                     accept="image/jpeg,image/png,image/webp" multiple>
             </label>
         </div>
-
         <div class="field-order">
             <label class="lbl">Alamat Lengkap</label>
             <textarea class="input" id="input-alamat" name="alamat"
                 placeholder="Nama jalan, Nomor rumah, Kecamatan, dan Kota"
                 required></textarea>
         </div>
-
         <div class="field-order">
             <label class="lbl">Pilih Pembayaran</label>
             <select class="input" id="input-pembayaran"
@@ -346,45 +287,118 @@
                 <option value="QRIS">QRIS</option>
             </select>
         </div>
-
     </div>
-
     <br>
-
     <button class="button-kirim" id="btn-kirim" type="submit">
         <i class="fa-solid fa-circle-arrow-right"></i>
         Pesan Sekarang
     </button>
-
     <p class="aman">
         <i class="fa-solid fa-lock"></i>
         Data Anda Aman dan Hanya Digunakan Untuk Keperluan Pemesanan.
     </p>
-
 </form>
-
                 </div>
         </div>
     </section>
-
     <!-- HALAMAN RIWAYAT PEMESANAN -->
 <section class="view" id="riwayat">
     <div class="order-page">
         <h1>Riwayat Pemesanan</h1>
         <p>Berikut daftar pesanan yang pernah Anda buat.</p>
-
         <div class="garis"></div>
-
         <div id="daftar-riwayat">
             <p>Memuat riwayat pemesanan...</p>
         </div>
-
         <a href="#pemesanan" class="button-kembali">
             <i class="fa-solid fa-arrow-left"></i>
             Kembali ke Pemesanan
         </a>
     </div>
 </section>
+    <!-- Halaman saran & penilaian (dibuka dari tombol "Beri Ulasan" di footer) -->
+    <section class="view" id="ulasan">
+        <!-- Simbol bintang (dipakai berulang) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="ul-bintang" viewBox="0 0 24 24">
+                <path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/>
+            </symbol>
+        </svg>
+
+        <header class="ul-bar">
+            <span class="ul-logo">BETTER CALL CLEANER</span>
+            <a href="#beranda">&larr; Kembali ke beranda</a>
+        </header>
+
+        <main class="ul-halaman">
+            <section class="ul-kartu" id="ul-kartu-form">
+                <h1>Saran &amp; Penilaian</h1>
+                <p class="ul-sub">Ceritakan pengalaman Anda tentang website dan layanan Better Call Cleaner.</p>
+
+                <form id="ul-form-ulasan" novalidate>
+                    <fieldset class="ul-field">
+                        <legend>Penilaian Anda <span class="ul-wajib">*</span></legend>
+                        <div class="ul-bintang">
+                            <input type="radio" name="rating" id="ul-r5" value="5"><label for="ul-r5" title="5 bintang"><svg><use href="#ul-bintang"/></svg><span class="ul-sr">5 bintang</span></label>
+                            <input type="radio" name="rating" id="ul-r4" value="4"><label for="ul-r4" title="4 bintang"><svg><use href="#ul-bintang"/></svg><span class="ul-sr">4 bintang</span></label>
+                            <input type="radio" name="rating" id="ul-r3" value="3"><label for="ul-r3" title="3 bintang"><svg><use href="#ul-bintang"/></svg><span class="ul-sr">3 bintang</span></label>
+                            <input type="radio" name="rating" id="ul-r2" value="2"><label for="ul-r2" title="2 bintang"><svg><use href="#ul-bintang"/></svg><span class="ul-sr">2 bintang</span></label>
+                            <input type="radio" name="rating" id="ul-r1" value="1"><label for="ul-r1" title="1 bintang"><svg><use href="#ul-bintang"/></svg><span class="ul-sr">1 bintang</span></label>
+                        </div>
+                        <p class="ul-label-bintang" id="ul-label-bintang">Pilih 1 sampai 5 bintang</p>
+                        <p class="ul-error" id="ul-err-rating"></p>
+                    </fieldset>
+
+                    <div class="ul-field">
+                        <label for="ul-nama">Nama <small>(boleh dikosongkan)</small></label>
+                        <input type="text" id="ul-nama" maxlength="40" placeholder="Contoh: Budi">
+                    </div>
+
+                    <div class="ul-field">
+                        <label for="ul-isi">Saran &amp; ulasan <span class="ul-wajib">*</span></label>
+                        <textarea id="ul-isi" rows="5" maxlength="500" placeholder="Tulis saran atau penilaian Anda di sini..."></textarea>
+                        <div class="ul-baris-kecil">
+                            <p class="ul-error" id="ul-err-isi"></p>
+                            <span class="ul-hitung" id="ul-hitung">0/500</span>
+                        </div>
+                    </div>
+
+                    <div class="ul-field">
+                        <label>Foto <small>(boleh dikosongkan, maksimal 3 gambar)</small></label>
+                        <label class="ul-unggah" for="ul-foto">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4h-3v6h-2V7H8l4-4zM5 15h2v3h10v-3h2v5H5v-5z"/></svg>
+                            <span>Pilih gambar</span>
+                        </label>
+                        <input type="file" id="ul-foto" accept="image/*" multiple hidden>
+                        <p class="ul-error" id="ul-err-foto"></p>
+                        <div class="ul-pratinjau" id="ul-pratinjau"></div>
+                    </div>
+
+                    <button type="submit" class="ul-tombol" id="ul-btn-kirim">Kirim Ulasan</button>
+                </form>
+            </section>
+
+            <section class="ul-kartu ul-sukses" id="ul-kartu-sukses" hidden>
+                <h1>Terima kasih!</h1>
+                <p class="ul-sub">Saran dan penilaian Anda sudah kami terima.</p>
+                <button type="button" class="ul-tombol" id="ul-btn-lagi">Tulis ulasan lagi</button>
+            </section>
+
+            <section class="ul-kartu" id="ul-kartu-daftar">
+                <h2>Ulasan Pelanggan</h2>
+                <p class="ul-ringkas" id="ul-ringkas"></p>
+                <div class="ul-slider-wrap">
+                    <button type="button" class="ul-panah" id="ul-btn-kiri" aria-label="Ulasan sebelumnya">&#8249;</button>
+                    <div class="ul-slider" id="ul-daftar-ulasan" tabindex="0" aria-label="Daftar ulasan, geser ke samping"></div>
+                    <button type="button" class="ul-panah" id="ul-btn-kanan" aria-label="Ulasan berikutnya">&#8250;</button>
+                </div>
+                <p class="ul-petunjuk" id="ul-petunjuk"></p>
+            </section>
+        </main>
+
+    
+    </section>
+
     <!-- beranda depan -->
     <div class="home" id="beranda">
         <!-- untuk navbar-->
@@ -397,7 +411,6 @@
                 <a href="#cara-pesan">Cara Pesan</a>
             </nav>
         </header>
-
         <!-- HERO -->
         <section class="hero">
             <h1>Bersih Total,<br>Hidup Lebih Nyaman</h1>
@@ -405,13 +418,21 @@
                 dan boneka kesayangan kamu dengan hasil yang maksimal
             </p>
             <div class="hero-ikon">
-                <div><i class="fa-solid fa-hand-sparkles">Bersih Maksimal</i></div>
-                <div><i class="fa-solid fa-hand-sparkles">Aman dan Ramah Lingkungan</i></div>
-                <div><i class="fa-solid fa-hand-sparkles">Cepat dan Tepat Waktu</i></div>
+                <div>
+                    <i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i>
+                    <span>Bersih Maksimal</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                    <span>Aman dan Ramah Lingkungan</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    <span>Cepat dan Tepat Waktu</span>
+                </div>
             </div>
             <a class="button-outline" href="#login">Pesan Sekarang</a>
         </section>
-
         <!-- Tentang kami (4 navbar) -->
         <section class="tentang" id="tentang">
             <h2>Tentang Kami</h2>
@@ -424,23 +445,29 @@
                 BETTER CALL CLEANER siap menjadi solusi praktis dan terpercaya untuk menciptakan lingkungan rumah yang
                 lebih bersih, segar, dan nyaman.
             </p>
-
             <div class="poin">
                 <div>
-                    <h4>Tim Profesional</h4><small>Terlatih &amp; berpengalaman</small>
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    <h4>Tim Profesional</h4>
+                    <small>Terlatih &amp; berpengalaman</small>
                 </div>
                 <div>
-                    <h4>Peralatan Modern</h4><small>Maksimal &amp; efisien</small>
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <h4>Peralatan Modern</h4>
+                    <small>Maksimal &amp; efisien</small>
                 </div>
                 <div>
-                    <h4>Hasil Berkualitas</h4><small>Mengutamakan kebersihan &amp; hasil maksimal</small>
+                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                    <h4>Hasil Berkualitas</h4>
+                    <small>Mengutamakan kebersihan &amp; hasil maksimal</small>
                 </div>
                 <div>
-                    <h4>Kepuasan Pelanggan</h4><small>Kenyamanan dan kepuasan pelanggan menjadi prioritas</small>
+                    <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                    <h4>Kepuasan Pelanggan</h4>
+                    <small>Kenyamanan dan kepuasan pelanggan menjadi prioritas</small>
                 </div>
             </div>
         </section>
-
         <!-- Katalog Layanan (Halaman utama)-->
         <div class="layanan-judul" id="layanan"><small>Katalog Layanan</small>
             <h2>Layanan Kebersihan Kami</h2>
@@ -455,7 +482,6 @@
                         <span class="harga-mulai">Harga mulai dari<strong>Rp80.000</strong></span>
                     </div>
                 </article>
-
                 <article class="kartu">
                     <img src="images/vacuumkarpet.jpg.jpeg" alt="Layanan cuci karpet">
                     <div>
@@ -464,7 +490,6 @@
                         <span class="harga-mulai">Harga mulai dari<strong>Rp30.000</strong></span>
                     </div>
                 </article>
-
                 <article class="kartu">
                     <img src="images/vacuumkursi.webp" alt="Layanan cuci kursi">
                     <div>
@@ -473,7 +498,6 @@
                         <span class="harga-mulai">Harga mulai dari<strong>Rp30.000</strong></span>
                     </div>
                 </article>
-
                 <article class="kartu">
                     <img src="images/cuciboneka.jpg.jpeg" alt="Layanan cuci boneka">
                     <div>
@@ -484,9 +508,7 @@
                 </article>
             </div>
         </section>
-
         <div class="katalog-catatan"><strong>Catatan :</strong> Agar lebih jelas. Saat anda mengisi formulir, anda bisa menambahkan di catatan contohnya seperti 'sofa 4 dudukan'</div>
-
         <!-- Cara Pemesanan (di halaman utama) -->
         <div class="cara-judul" id="cara-pesan"><small>CARA PEMESANAN</small>
             <h2>MUDAH DAN CEPAT</h2>
@@ -517,7 +539,6 @@
                 <p>Kami datang tepat waktu dan memersihkan dengan maksimal.</p>
             </div>
         </section>
-
         <!-- Alasan memilih kami/ulasan dari pelanggan -->
         <section class="alasan">
             <small>KENAPA MEMILIH KAMI?</small>
@@ -542,7 +563,6 @@
                 </div>
             </div>
         </section>
-
         <!-- Footer -->
         <footer id="footer">
             <div>
@@ -560,12 +580,13 @@
                 <strong>BETTER CALL CLEANER</strong>
                 <!-- Tombol Order Now: menuju halaman pemesanan -->
                 <a class="button-order" href="#login">Order Now <i class="fa-solid fa-circle-right"></i></a>
+                <!-- Tombol Ulasan: membuka halaman saran dan penilaian di tab baru -->
+                <a class="button-ulasan" href="#ulasan" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i> Beri Ulasan
+                </a>
             </div>
         </footer>
     </div>
-
     <script src="script.js"></script>
-
 </body>
-
 </html>

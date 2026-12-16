@@ -1,552 +1,868 @@
 /* ==================== HALAMAN LOGIN ==================== */
-:root {                                    /* :root = tempat menyimpan variabel warna */
-  --bg: #f0f5ff;                          
-  --surface: #ffffff;               
-  --ink: #142d4e;                       
-  --accent: #2563eb;                     
-  --accent-dark: #173f8a;             
-  --line: #cbd8ed;                        
-  --error: #c0392b;                       
-  --success: #1f8a5b;                      
+:root {
+    /* :root = tempat menyimpan variabel warna */
+    --bg: #f0f5ff;
+    --surface: #ffffff;
+    --ink: #142d4e;
+    --accent: #2563eb;
+    --accent-dark: #173f8a;
+    --line: #cbd8ed;
+    --error: #c0392b;
+    --success: #1f8a5b;
 }
 
-* {                                        /* untuk semua elemen di halaman */
-  box-sizing: border-box;                  /* Lebar elemen sudah termasuk padding dan garis pinggir */
-  margin: 0;
-  padding: 0;                              
+* {
+    /* untuk semua elemen di halaman */
+    box-sizing: border-box;
+    /* Lebar elemen sudah termasuk padding dan garis pinggir */
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  min-height: 100vh;
-  font-family: sans-serif;
-  color: var(--ink);
-  background: var(--bg);
+    min-height: 100vh;
+    font-family: sans-serif;
+    color: var(--ink);
+    background: var(--bg);
 }
 
 /* Layout login tidur/landscape*/
-.login {                                   /* Pembungkus halaman login */
-  display: grid;                           /* Susun isi dalam bentuk kolom dan baris (grid) */
-  grid-template-columns: 1.1fr 1fr;        /* Dua kolom: kiri sedikit lebih lebar dari kanan */
-  min-height: 100vh;                       
-  min-height: 100dvh;                      
+.login {
+    /* Pembungkus halaman login */
+    display: grid;
+    /* Susun isi dalam bentuk kolom dan baris (grid) */
+    grid-template-columns: 1.1fr 1fr;
+    /* Dua kolom: kiri sedikit lebih lebar dari kanan */
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
-.login__intro {                            /* Panel kiri login (ucapan selamat datang) */
-  display: flex;                           
-  flex-direction: column;                  /* Isi disusun dari atas ke bawah */
-  justify-content: center;                 /* Isi diletakkan di tengah secara vertikal */
-  padding: 0 8%;                           /* Jarak dalam: atas-bawah 0, kiri-kanan 8% */
-  color: #ffffff;
-  background: var(--accent-dark);          
+.login__intro {
+    /* Panel kiri login (ucapan selamat datang) */
+    display: flex;
+    flex-direction: column;
+    /* Isi disusun dari atas ke bawah */
+    justify-content: center;
+    /* Isi diletakkan di tengah secara vertikal */
+    padding: 0 8%;
+    /* Jarak dalam: atas-bawah 0, kiri-kanan 8% */
+    color: #ffffff;
+    background: var(--accent-dark);
 }
 
-.brand {                                   /* Tulisan nama brand di panel kiri */
-  margin-bottom: 2rem;                     
-  font-size: 1.1rem;                       
-  font-weight: 600;                        
+.brand {
+    /* Tulisan nama brand di panel kiri */
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
 }
 
-.login__intro h1 {                         /* Judul "Selamat datang" */
-  max-width: 14ch;                         /* Lebar maksimal 14 karakter supaya judul turun baris */
-  font-size: clamp(2.5rem, 4.5vw, 4rem);   /* Ukuran huruf menyesuaikan lebar layar, minimal 2.5rem, maksimal 4rem */
-  line-height: 1.1;                        
-  font-weight: 700;                        
+.login__intro h1 {
+    /* Judul "Selamat datang" */
+    max-width: 14ch;
+    /* Lebar maksimal 14 karakter supaya judul turun baris */
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    /* Ukuran huruf menyesuaikan lebar layar, minimal 2.5rem, maksimal 4rem */
+    line-height: 1.1;
+    font-weight: 700;
 }
 
-.intro-text {                              /* Kalimat di bawah judul selamat datang */
-  max-width: 38ch;                         
-  margin-top: 1.25rem;                     
-  font-size: 1.1rem;
-  line-height: 1.6;                        
-  color: #dbeafe;                          
+.intro-text {
+    /* Kalimat di bawah judul selamat datang */
+    max-width: 38ch;
+    margin-top: 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #dbeafe;
 }
 
-.login__panel {                            /* Panel kanan login (tempat formulir) */
-  display: flex;                           /* Susun isi dengan flexbox */
-  align-items: center;                     /* Isi di tengah secara vertikal */
-  justify-content: center;                 /* Isi di tengah secara horizontal */
-  padding: 2rem;                           
+.login__panel {
+    /* Panel kanan login (tempat formulir) */
+    display: flex;
+    /* Susun isi dengan flexbox */
+    align-items: center;
+    /* Isi di tengah secara vertikal */
+    justify-content: center;
+    /* Isi di tengah secara horizontal */
+    padding: 2rem;
 }
 
 /* Form */
-.form {                                    /* Kotak formulir login */
-  width: 100%;                             /* Lebar penuh... */
-  max-width: 380px;                        /* ...tapi tidak lebih dari 380px */
+.form {
+    /* Kotak formulir login */
+    width: 100%;
+    /* Lebar penuh... */
+    max-width: 380px;
+    /* ...tapi tidak lebih dari 380px */
 }
 
-h2 {                                       /* Semua judul h2 (di sini dipakai untuk tulisan "Masuk") */
-  margin-bottom: 1.75rem;                  
-  font-size: 1.75rem;                      
+h2 {
+    /* Semua judul h2 (di sini dipakai untuk tulisan "Masuk") */
+    margin-bottom: 1.75rem;
+    font-size: 1.75rem;
 }
 
-.field {                                   /* Satu kelompok: label + kolom input */
-  margin-bottom: 1.25rem;                  /* Jarak ke kelompok berikutnya */
+.field {
+    /* Satu kelompok: label + kolom input */
+    margin-bottom: 1.25rem;
+    /* Jarak ke kelompok berikutnya */
 }
 
-label {                                    /* Tulisan label (Username, Password) */
-  display: block;                          /* Label berdiri sendiri di satu baris */
-  margin-bottom: 0.4rem;                   /* Jarak ke kolom input */
-  font-size: 0.95rem;                      
-  font-weight: 600;                        
+label {
+    /* Tulisan label (Username, Password) */
+    display: block;
+    /* Label berdiri sendiri di satu baris */
+    margin-bottom: 0.4rem;
+    /* Jarak ke kolom input */
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
-input {                                    /* Semua kolom input */
-  width: 100%;                             /* Lebar penuh */
-  padding: 0.8rem 0.9rem;                  /* Jarak dalam: atas-bawah 0.8rem, kiri-kanan 0.9rem */
-  font: inherit;                           /* Pakai jenis huruf dari elemen induknya */
-  color: var(--ink);                       /* Warna teks yang diketik */
-  background: var(--surface);              /* Latar putih */
-  border: 1.5px solid var(--line);         /* Garis pinggir tipis berwarna biru muda */
-  border-radius: 8px;                      /* Sudut membulat */
+input {
+    /* Semua kolom input */
+    width: 100%;
+    /* Lebar penuh */
+    padding: 0.8rem 0.9rem;
+    /* Jarak dalam: atas-bawah 0.8rem, kiri-kanan 0.9rem */
+    font: inherit;
+    /* Pakai jenis huruf dari elemen induknya */
+    color: var(--ink);
+    /* Warna teks yang diketik */
+    background: var(--surface);
+    /* Latar putih */
+    border: 1.5px solid var(--line);
+    /* Garis pinggir tipis berwarna biru muda */
+    border-radius: 8px;
+    /* Sudut membulat */
 }
 
-input:focus-visible {                      /* Saat kolom input sedang dipilih (kursor di dalamnya) */
-  outline: 3px solid rgba(37, 99, 235, 0.3); /* Garis sorot biru transparan */
-  border-color: var(--accent);             
+input:focus-visible {
+    /* Saat kolom input sedang dipilih (kursor di dalamnya) */
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    /* Garis sorot biru transparan */
+    border-color: var(--accent);
 }
 
 /* Pesan salah / benar */
-.error,                                    /* Pesan "salah" dan... */
-.ok {                                      /* ...pesan "benar" memakai aturan yang sama */
-  display: none;                           /* Awalnya disembunyikan */
-  margin-top: 0.4rem;                      
-  font-size: 0.875rem;                     
+.error,
+/* Pesan "salah" dan... */
+.ok {
+    /* ...pesan "benar" memakai aturan yang sama */
+    display: none;
+    /* Awalnya disembunyikan */
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
 }
 
-.error { 
-    color: var(--error);             /* Pesan salah berwarna merah */
+.error {
+    color: var(--error);
+    /* Pesan salah berwarna merah */
 }
 
-.ok    {
-    color: var(--success);          /* Pesan benar berwarna hijau */
+.ok {
+    color: var(--success);
+    /* Pesan benar berwarna hijau */
 }
 
 /* Sudah diketik tetapi salah */
-input:not(:placeholder-shown):invalid {    /* Kolom sudah diisi DAN isinya tidak cocok dengan pattern (nama akun) */
-  border-color: var(--error);              /* Garis pinggir jadi merah */
+input:not(:placeholder-shown):invalid {
+    /* Kolom sudah diisi DAN isinya tidak cocok dengan pattern (nama akun) */
+    border-color: var(--error);
+    /* Garis pinggir jadi merah */
 }
 
-input:not(:placeholder-shown):invalid ~ .error { /* Pesan .error di bawah kolom yang salah */
-  display: block;                          /* Tampilkan pesan salah */
+input:not(:placeholder-shown):invalid~.error {
+    /* Pesan .error di bawah kolom yang salah */
+    display: block;
+    /* Tampilkan pesan salah */
 }
 
 /* Sudah diketik dan benar */
-input:not(:placeholder-shown):valid {      /* Kolom sudah diisi DAN isinya cocok */
-  border-color: var(--success);            /* Garis pinggir jadi hijau */
+input:not(:placeholder-shown):valid {
+    /* Kolom sudah diisi DAN isinya cocok */
+    border-color: var(--success);
+    /* Garis pinggir jadi hijau */
 }
 
-input:not(:placeholder-shown):valid ~ .ok { /* Pesan .ok di bawah kolom yang benar */
-  display: block;                          /* Tampilkan pesan benar */
+input:not(:placeholder-shown):valid~.ok {
+    /* Pesan .ok di bawah kolom yang benar */
+    display: block;
+    /* Tampilkan pesan benar */
 }
 
 /* Tombol Next */
-.btn {                                     /* Tombol "Next" di halaman login */
-  display: block;                          /* Lebar penuh satu baris */
-  padding: 0.85rem 1rem;                   /* Jarak dalam tombol */
-  font: inherit;                           /* Pakai jenis huruf induk */
-  font-weight: 600;                        /* Agak tebal */
-  text-align: center;                      /* Tulisan di tengah */
-  text-decoration: none;                   /* Hilangkan garis bawah link */
-  color: #ffffff;                          /* Tulisan putih */
-  background: var(--accent);               /* Latar biru */
-  border-radius: 8px;                      /* Sudut membulat */
+.btn {
+    /* Tombol "Next" di halaman login */
+    display: block;
+    /* Lebar penuh satu baris */
+    padding: 0.85rem 1rem;
+    /* Jarak dalam tombol */
+    font: inherit;
+    /* Pakai jenis huruf induk */
+    font-weight: 600;
+    /* Agak tebal */
+    text-align: center;
+    /* Tulisan di tengah */
+    text-decoration: none;
+    /* Hilangkan garis bawah link */
+    color: #ffffff;
+    /* Tulisan putih */
+    background: var(--accent);
+    /* Latar biru */
+    border-radius: 8px;
+    /* Sudut membulat */
 }
 
-.btn:hover {                               /* Saat kursor di atas tombol */
-  background: var(--accent-dark);          /* Warna tombol jadi biru tua */
+.btn:hover {
+    /* Saat kursor di atas tombol */
+    background: var(--accent-dark);
+    /* Warna tombol jadi biru tua */
 }
 
-.btn:focus-visible {                       /* Saat tombol dipilih lewat keyboard */
-  outline: 3px solid rgba(37, 99, 235, 0.4); /* Garis sorot biru transparan */
-  outline-offset: 2px;                     /* Garis sorot diberi jarak 2px dari tombol */
+.btn:focus-visible {
+    /* Saat tombol dipilih lewat keyboard */
+    outline: 3px solid rgba(37, 99, 235, 0.4);
+    /* Garis sorot biru transparan */
+    outline-offset: 2px;
+    /* Garis sorot diberi jarak 2px dari tombol */
 }
 
 /* Tersembunyi sampai username, password benar */
-.next {                                    /* Tombol Next awalnya... */
-  display: none;                           /* ...disembunyikan */
+.next {
+    /* Tombol Next awalnya... */
+    display: none;
+    /* ...disembunyikan */
 }
 
-.form:has(#username:valid):has(#password:valid) .next { /* Jika username DAN password sama-sama benar... */
-  display: block;                          /* ...tombol Next ditampilkan */
+.form:has(#username:valid):has(#password:valid) .next {
+    /* Jika username DAN password sama-sama benar... */
+    display: block;
+    /* ...tombol Next ditampilkan */
 }
 
 /* Halaman utama */
-.home {                                    /* Pembungkus halaman beranda */
-  display: flex;                           /* Susun isi dengan flexbox */
-  flex-direction: column;                  /* Isi disusun atas ke bawah */
-  align-items: center;                     /* Isi di tengah secara horizontal */
-  justify-content: center;                 /* Isi di tengah secara vertikal */
-  gap: 1rem;                               /* Jarak antar isi */
-  min-height: 100vh;                       /* Tinggi minimal = setinggi layar */
-  min-height: 100dvh; /* PERUBAHAN: sama seperti .login */
-  text-align: center;                      /* Tulisan rata tengah */
+.home {
+    /* Pembungkus halaman beranda */
+    display: flex;
+    /* Susun isi dengan flexbox */
+    flex-direction: column;
+    /* Isi disusun atas ke bawah */
+    align-items: center;
+    /* Isi di tengah secara horizontal */
+    justify-content: center;
+    /* Isi di tengah secara vertikal */
+    gap: 1rem;
+    /* Jarak antar isi */
+    min-height: 100vh;
+    /* Tinggi minimal = setinggi layar */
+    min-height: 100dvh;
+    /* PERUBAHAN: sama seperti .login */
+    text-align: center;
+    /* Tulisan rata tengah */
 }
 
-.home .btn {                               /* Tombol di dalam .home */
-  padding-inline: 2rem;                    /* Jarak dalam kiri-kanan diperlebar */
+.home .btn {
+    /* Tombol di dalam .home */
+    padding-inline: 2rem;
+    /* Jarak dalam kiri-kanan diperlebar */
 }
 
 /* Layar kecil */
-@media (max-width: 900px) {                /* Aturan di bawah ini hanya berlaku jika lebar layar 900px ke bawah */
-  .login {                                 /* Pembungkus login */
-    grid-template-columns: 1fr;            /* Jadi satu kolom (panel kiri di atas, formulir di bawah) */
-  }
+@media (max-width: 900px) {
 
-  .login__intro {                          /* Panel kiri login */
-    padding: 3rem 2rem;                    /* Jarak dalam disesuaikan untuk layar kecil */
-  }
+    /* Aturan di bawah ini hanya berlaku jika lebar layar 900px ke bawah */
+    .login {
+        /* Pembungkus login */
+        grid-template-columns: 1fr;
+        /* Jadi satu kolom (panel kiri di atas, formulir di bawah) */
+    }
+
+    .login__intro {
+        /* Panel kiri login */
+        padding: 3rem 2rem;
+        /* Jarak dalam disesuaikan untuk layar kecil */
+    }
 }
 
-
-
 /* WARNA UTAMA WEBSITE */
-    :root{                                 /* Variabel warna yang dipakai di seluruh website */
-        --navy: #12306b;    /*Warna judul, tombol utama, footer*/
-        --biru: #1e9be0;    /*Warna header & aksen*/
-        --biru-muda: #6bb7e6;   /*Warna bar judul cara pesan*/
-        --mint: #dff3f1;    /*Warna latar section*/
-        --teks: #2b3a55;    /*Warna teks biasa*/
-    }
+:root {
+    /* Variabel warna yang dipakai di seluruh website */
+    --navy: #12306b;
+    /*Warna judul, tombol utama, footer*/
+    --biru: #1e9be0;
+    /*Warna header & aksen*/
+    --biru-muda: #6bb7e6;
+    /*Warna bar judul cara pesan*/
+    --mint: #dff3f1;
+    /*Warna latar section*/
+    --teks: #2b3a55;
+    /*Warna teks biasa*/
+}
 
 /*Beranda*/
-    #beranda{                              /* Elemen dengan id "beranda" (halaman utama) */
-        display: block;                    /* Beranda tampil pertama kali */
-    }
-    #beranda:target,                       /* Tampil jika alamat URL-nya #beranda... */
-    #beranda:has(:target) { display: block; } /* ...atau jika ada bagian di dalamnya yang dituju (misalnya #layanan) */
+#beranda {
+    /* Elemen dengan id "beranda" (halaman utama) */
+    display: block;
+    /* Beranda tampil pertama kali */
+}
 
+#beranda:target,
+/* Tampil jika alamat URL-nya #beranda... */
+#beranda:has(:target) {
+    display: block;
+}
+
+/* ...atau jika ada bagian di dalamnya yang dituju (misalnya #layanan) */
 /* Sembunyikan beranda ketika halaman login, daftar, pemesanan, atau konfirmasi dibuka */
-    #login:target~.home,
-    #daftar:target~.home,
-    #pemesanan:target~.home,
-    #konfirmasi:target~.home {
-        display: none;
-    }
+#login:target~.home,
+#daftar:target~.home,
+#pemesanan:target~.home,
+#konfirmasi:target~.home,
+#ulasan:target~.home {
+    display: none;
+}
 
-    *{    /*Universal Selector. Menerapkan style ke seluruh elemen di html*/
-        box-sizing: border-box;            /* Lebar elemen sudah termasuk padding dan garis pinggir */
-        margin: 0;                         
-        padding: 0;                        
-    }
+* {
+    /*Universal Selector. Menerapkan style ke seluruh elemen di html*/
+    box-sizing: border-box;
+    /* Lebar elemen sudah termasuk padding dan garis pinggir */
+    margin: 0;
+    padding: 0;
+}
 
-    html{                                  /* Elemen paling luar halaman */
-        scroll-behavior: smooth;           /* Scroll saat klik link menjadi halus */
-    }
+html {
+    /* Elemen paling luar halaman */
+    scroll-behavior: smooth;
+    /* Scroll saat klik link menjadi halus */
+}
 
-    /*Membuat perpindahan anchor menjadi halus*/
-    body{                                  /* Pengaturan seluruh isi halaman */
-        font-family: 'Poppins', Arial, sans-serif; /* Huruf Poppins, cadangan Arial */
-        color: var(--teks);                
-        background: #fff;                  
-        overflow-x:hidden                  /* Sembunyikan scroll ke samping supaya halaman tidak bergeser */
-    }
+/*Membuat perpindahan anchor menjadi halus*/
+body {
+    /* Pengaturan seluruh isi halaman */
+    font-family: 'Poppins', Arial, sans-serif;
+    /* Huruf Poppins, cadangan Arial */
+    color: var(--teks);
+    background: #fff;
+    overflow-x: hidden
+        /* Sembunyikan scroll ke samping supaya halaman tidak bergeser */
+}
 
-    a{                                     /* Semua link */
-        text-decoration: none;             /* Hilangkan garis bawah */
-        color: inherit                     /* Warna mengikuti teks di sekitarnya */
-    }
+a {
+    /* Semua link */
+    text-decoration: none;
+    /* Hilangkan garis bawah */
+    color: inherit
+        /* Warna mengikuti teks di sekitarnya */
+}
 
-    img{                                   /* Semua gambar */
-        max-width: 100%;                   /* Gambar tidak boleh lebih lebar dari pembungkusnya */
-        display: block                     /* Gambar berdiri sendiri (menghilangkan celah kecil di bawahnya) */
-    }
+img {
+    /* Semua gambar */
+    max-width: 100%;
+    /* Gambar tidak boleh lebih lebar dari pembungkusnya */
+    display: block
+        /* Gambar berdiri sendiri (menghilangkan celah kecil di bawahnya) */
+}
 
-    /*Perpindahan tampilan*/
-    .view{                                 /* Halaman tambahan (pemesanan dan konfirmasi) */
-        display: none                      /* Awalnya disembunyikan */
-    }
+/*Perpindahan tampilan*/
+.view {
+    /* Halaman tambahan (pemesanan dan konfirmasi) */
+    display: none
+        /* Awalnya disembunyikan */
+}
 
-    .view:target{                          /* Jika alamat URL menuju halaman ini (#pemesanan / #konfirmasi) */
-        display: block;                    /* Halaman ditampilkan */
-    }
+.view:target {
+    /* Jika alamat URL menuju halaman ini (#pemesanan / #konfirmasi) */
+    display: block;
+    /* Halaman ditampilkan */
+}
 
-    #pemesanan:target~.home,    /*mencari elemen yang memiliki class bernama home di HTML, elemen itu merupakan saudara setelah elemen sebelumnya.*/
-        #konfirmasi:target~.home {      /**/
-        display: none     /*membuat elemen tidak ditampilkan.*/
-        }
+#pemesanan:target~.home,
+/*mencari elemen yang memiliki class bernama home di HTML, elemen itu merupakan saudara setelah elemen sebelumnya.*/
+#konfirmasi:target~.home {
+    /**/
+    display: none
+        /*membuat elemen tidak ditampilkan.*/
+}
 
-    /* sembunyikan halaman utama saat halaman lain tampil */
-    /* Untuk menambah halaman baru */
-    header{                                /* Bar navigasi di atas */
-        position: sticky;                  /* Menempel di atas saat halaman di-scroll */
-        top: 0;                            /* Menempel tepat di pinggir atas layar */
-        z-index: 10;                       /*digunakan untuk mengatur urutan posisi elemen, apakah berada di depan atau di belakang elemen lain.*/
-        background: var(--biru);           
-        color: #fff;                       
-        display: flex;
-        justify-content: space-between;    /* Logo di kiri, menu di kanan */
-        align-items: center;               
-        padding: 20px 4%; 
-        gap: 20px;  
-        flex-wrap: wrap; /*kalau tidakmcukup, akan pindah kebawah*/
-    }
+/* sembunyikan halaman utama saat halaman lain tampil */
+/* Untuk menambah halaman baru */
+header {
+    /* Bar navigasi di atas */
+    position: sticky;
+    /* Menempel di atas saat halaman di-scroll */
+    top: 0;
+    /* Menempel tepat di pinggir atas layar */
+    z-index: 10;
+    /*digunakan untuk mengatur urutan posisi elemen, apakah berada di depan atau di belakang elemen lain.*/
+    background: var(--biru);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    /* Logo di kiri, menu di kanan */
+    align-items: center;
+    padding: 20px 4%;
+    gap: 20px;
+    flex-wrap: wrap;
+    /*kalau tidakmcukup, akan pindah kebawah*/
+}
 
-    .logo{                                 /* Tulisan BETTER CALL CLEANER di header */
-        font-weight: 700;                  
-        font-size: 1.05rem;                
-    }
+.logo {
+    /* Tulisan BETTER CALL CLEANER di header */
+    font-weight: 700;
+    font-size: 1.05rem;
+}
 
-    nav{                                   /* Menu navigasi (Beranda, Layanan, dst) */
-        display: flex;                     /* Link berjajar menyamping */
-        gap: 22px;                         
-        font-weight: 500;                  
-        font-size: .95rem;                 
-    }
+nav {
+    /* Menu navigasi (Beranda, Layanan, dst) */
+    display: flex;
+    /* Link berjajar menyamping */
+    gap: 22px;
+    font-weight: 500;
+    font-size: .95rem;
+}
 
-    /*Bagian hero*/
-    .hero{                                 /* Bagian paling atas beranda (judul besar + foto latar) */
-        min-height: 620px;                 /* Tinggi minimal 620px */
-        padding: 50px 0% 100px;            /* Jarak dalam: atas 50px, kiri-kanan 0, bawah 100px */
-        padding-left: 40px;                /* Jarak dalam kiri 40px (menimpa baris di atas) */
-        background: linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .45) 55%, rgba(255, 255, 255, 0) 100%), url('images/vacuum1.png') center/cover; /* Lapisan putih memudar dari kiri + foto latar yang memenuhi area */
-        text-align: left;                  /* Tulisan rata kiri */
-    }
+/*Bagian hero*/
+.hero {
+    /* Bagian paling atas beranda (judul besar + foto latar) */
+    min-height: 620px;
+    /* Tinggi minimal 620px */
+    padding: 50px 0% 100px;
+    /* Jarak dalam: atas 50px, kiri-kanan 0, bawah 100px */
+    padding-left: 40px;
+    /* Jarak dalam kiri 40px (menimpa baris di atas) */
+    background: linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .45) 55%, rgba(255, 255, 255, 0) 100%), url('images/vacuum1.png') center/cover;
+    /* Lapisan putih memudar dari kiri + foto latar yang memenuhi area */
+    text-align: left;
+    /* Tulisan rata kiri */
+}
 
-    .hero h1{                              /* Judul besar "Bersih Total" */
-        font-size: clamp(2rem, 5vw, 3.2rem); /* Ukuran huruf menyesuaikan lebar layar */
-        line-height: 1.15;                 /* Jarak antar baris */
-        color: var(--navy);                
-        max-width: 520px                   
-    }
+.hero h1 {
+    /* Judul besar "Bersih Total" */
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    /* Ukuran huruf menyesuaikan lebar layar */
+    line-height: 1.15;
+    /* Jarak antar baris */
+    color: var(--navy);
+    max-width: 520px
+}
 
-    .hero p{                               /* Kalimat di bawah judul hero */
-        max-width: 380px;                  
-        margin-top: 30px;                  
-        font-size: .9em;                   
-        font-weight: 500;                  
-    }
+.hero p {
+    /* Kalimat di bawah judul hero */
+    max-width: 380px;
+    margin-top: 30px;
+    font-size: .9em;
+    font-weight: 500;
+}
 
-    .hero-ikon{                            /* Baris tiga ikon (Bersih Maksimal, dst) */
-        display: flex;                     
-        gap: 100px;                        
-        margin: 30px 0;                    /* Jarak atas-bawah 30px */
-        padding-left: 0px;                 
-        flex-wrap: wrap;                   /* Boleh turun baris jika tidak muat */
-    }
+.hero-ikon {
+    /* Baris tiga poin (Bersih Maksimal, dst) */
+    display: flex;
+    gap: 32px;
+    /* Jarak antar poin */
+    margin: 30px 0;
+    flex-wrap: wrap;
+    /* Boleh turun baris jika tidak muat */
+}
 
-    .hero-ikon div{                        /* Satu ikon beserta tulisannya */
-        text-align: center;                
-        font-size: .75rem;                 
-        font-weight: 600;                  
-        width: 90px;                       /* Lebar tiap ikon */
-    }
+.hero-ikon div {
+    /* Satu poin: ikon di atas, tulisan di bawah */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 110px;
+    /* Lebar sama supaya ketiganya sejajar */
+    text-align: center;
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--navy);
+}
 
-    .hero-ikon span{                       /* Elemen span di dalam ikon */
-        display: block;                    
-        font-size: 2rem;                   
-        margin-bottom: 4px                 
-    }
+.hero-ikon i {
+    /* Ikon dalam lingkaran */
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.4rem;
+}
 
-    .button-outline{                       /* Tombol "Pesan Sekarang" di hero (hanya garis pinggir) */
-        display: inline-block;             /* Lebar sesuai isi tapi bisa diatur jaraknya */
-        border: 2px solid var(--navy);     /* Garis pinggir biru tua */
-        color: var(--navy);                /* Tulisan biru tua */
-        padding: 10px 34px;                /* Jarak dalam tombol */
-        font-weight: 600;                  /* Agak tebal */
-        font-size: .9rem;                  /* Ukuran huruf */
-        margin-top: 100px;                 /* Jarak dari ikon di atasnya */
-    }
+.button-outline {
+    /* Tombol "Pesan Sekarang" di hero (hanya garis pinggir) */
+    display: inline-block;
+    /* Lebar sesuai isi tapi bisa diatur jaraknya */
+    border: 2px solid var(--navy);
+    /* Garis pinggir biru tua */
+    color: var(--navy);
+    /* Tulisan biru tua */
+    padding: 10px 34px;
+    /* Jarak dalam tombol */
+    font-weight: 600;
+    /* Agak tebal */
+    font-size: .9rem;
+    /* Ukuran huruf */
+    margin-top: 100px;
+    /* Jarak dari ikon di atasnya */
+}
 
-    
-    /* Tentang Kami */
-    .tentang {                             /* Bagian "Tentang Kami" */
-        min-height: 650px;                 /* Tinggi minimal 650px */
-        padding: 80px 4% 40px;             /* Jarak dalam: atas 80px, kiri-kanan 4%, bawah 40px */
-        background: linear-gradient(
-        rgba(255, 255, 255, .72),          /* Lapisan putih transparan agar tulisan tetap terbaca... */
-        rgba(255, 255, 255, .72)
-        ), url('images/vacuum2.png') center/cover; /* ...di atas foto latar yang memenuhi area */
-        display: flex;                     /* Susun isi dengan flexbox */
-        flex-direction: column;            /* Isi disusun atas ke bawah */
-        justify-content: flex-start;       /* Isi mulai dari atas */
-        padding-top: 90px;                 /* Jarak dalam atas (menimpa 80px di atas) */
-        }
+/* Tentang Kami */
+.tentang {
+    /* Bagian "Tentang Kami" */
+    min-height: 650px;
+    /* Tinggi minimal 650px */
+    padding: 80px 4% 40px;
+    /* Jarak dalam: atas 80px, kiri-kanan 4%, bawah 40px */
+    background: linear-gradient(rgba(255, 255, 255, .72),
+            /* Lapisan putih transparan agar tulisan tetap terbaca... */
+            rgba(255, 255, 255, .72)), url('images/vacuum2.png') center/cover;
+    /* ...di atas foto latar yang memenuhi area */
+    display: flex;
+    /* Susun isi dengan flexbox */
+    flex-direction: column;
+    /* Isi disusun atas ke bawah */
+    justify-content: flex-start;
+    /* Isi mulai dari atas */
+    padding-top: 90px;
+    /* Jarak dalam atas (menimpa 80px di atas) */
+}
 
-    .tentang h2 {                          /* Judul "Tentang Kami" */
-        font-size: clamp(1.8rem, 4vw, 2.6rem); /* Ukuran menyesuaikan lebar layar */
-        color: var(--navy);                /* Biru tua */
-        margin-bottom: 20px;               /* Jarak ke bawah */
-        text-align: left;                  /* Rata kiri */
-    }
+.tentang h2 {
+    /* Judul "Tentang Kami" */
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    /* Ukuran menyesuaikan lebar layar */
+    color: var(--navy);
+    /* Biru tua */
+    margin-bottom: 20px;
+    /* Jarak ke bawah */
+    text-align: left;
+    /* Rata kiri */
+}
 
-    .tentang p {                           /* Paragraf penjelasan Tentang Kami */
-        line-height: 1.9;                  /* Jarak antar baris lega */
-        color: var(--navy);                /* Biru tua */
-        text-align: justify;               /* Rata kiri-kanan */
-        font-size: 1.1rem;                 /* Ukuran huruf */
-        max-width: 1100px;                 /* Lebar maksimal paragraf */
-        width: 100%;                       /* Lebar penuh sampai batas maksimal */
-        margin: 40px 0 0 0;                /* Jarak luar: atas 40px, lainnya 0 */
-    }
+.tentang p {
+    /* Paragraf penjelasan Tentang Kami */
+    line-height: 1.9;
+    /* Jarak antar baris lega */
+    color: var(--navy);
+    /* Biru tua */
+    text-align: justify;
+    /* Rata kiri-kanan */
+    font-size: 1.1rem;
+    /* Ukuran huruf */
+    max-width: 1100px;
+    /* Lebar maksimal paragraf */
+    width: 100%;
+    /* Lebar penuh sampai batas maksimal */
+    margin: 40px 0 0 0;
+    /* Jarak luar: atas 40px, lainnya 0 */
+}
 
-    .poin {                                /* Baris empat poin (Tim Profesional, dst) */
-        display: grid;                     /* Susun dalam grid */
-        grid-template-columns: repeat(4, 1fr); /* Empat kolom sama lebar */
-        gap: 10px;                         /* Jarak antar kolom */
-        margin-top: 100px;                 /* Jarak dari paragraf */
-        text-align: center;                /* Tulisan di tengah */
-    }
+.poin {
+    /* Baris empat poin (Tim Profesional, dst) */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Empat kolom sama lebar */
+    gap: 20px;
+    /* Jarak antar kartu */
+    margin-top: 70px;
+    /* Jarak dari paragraf */
+}
 
-    .poin h4 {                             /* Judul tiap poin */
-        color: var(--navy);                /* Biru tua */
-        font-size: .85rem;                 /* Ukuran huruf */
-    }
+.poin div {
+    /* Satu kartu poin: ikon, judul, keterangan */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 22px 16px;
+    text-align: center;
+    background: rgba(255, 255, 255, .8);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(18, 48, 107, .12);
+}
 
-    .poin small {                          /* Keterangan kecil tiap poin */
-        font-size: .72rem;                 /* Ukuran huruf kecil */
-    }
+.poin i {
+    /* Ikon dalam lingkaran */
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.2rem;
+}
 
+.poin h4 {
+    /* Judul tiap poin */
+    color: var(--navy);
+    font-size: 1rem;
+}
 
-    /* Layanan */
-    .layanan-judul{                        /* Bar judul "Katalog Layanan" */
-        background: var(--biru-muda);      /* Latar biru muda */
-        color: #fff;                       /* Tulisan putih */
-        text-align: center;                /* Tulisan di tengah */
-        padding: 16px 4%;                  /* Jarak dalam */
-        border-radius: 0 0 28px 28px;      /* Sudut bawah membulat, sudut atas lurus */
-        margin-top: 0;                     /* Tidak ada jarak dari atas */
-    }
+.poin small {
+    /* Keterangan tiap poin */
+    color: var(--navy);
+    font-size: .82rem;
+    line-height: 1.4;
+}
 
-    .layanan-judul small{                  /* Tulisan kecil "Katalog Layanan" */
-        display: block;                    /* Berdiri satu baris */
-        font-size: .85rem;                 /* Ukuran huruf */
-    }
+/* Layanan */
+.layanan-judul {
+    /* Bar judul "Katalog Layanan" */
+    background: var(--biru-muda);
+    /* Latar biru muda */
+    color: #fff;
+    /* Tulisan putih */
+    text-align: center;
+    /* Tulisan di tengah */
+    padding: 16px 4%;
+    /* Jarak dalam */
+    border-radius: 0 0 28px 28px;
+    /* Sudut bawah membulat, sudut atas lurus */
+    margin-top: 0;
+    /* Tidak ada jarak dari atas */
+}
 
-    .layanan-judul h2{                     /* Judul "Layanan Kebersihan Kami" */
-        font-size: clamp(1.3rem, 3vw, 1.8rem); /* Ukuran menyesuaikan lebar layar */
-    }
+.layanan-judul small {
+    /* Tulisan kecil "Katalog Layanan" */
+    display: block;
+    /* Berdiri satu baris */
+    font-size: .85rem;
+    /* Ukuran huruf */
+}
 
-    .layanan{                              /* Area kartu-kartu layanan */
-        background: var(--mint);           /* Latar hijau mint */
-        padding: 34px 4% 50px;             /* Jarak dalam: atas 34px, kiri-kanan 4%, bawah 50px */
-    }
+.layanan-judul h2 {
+    /* Judul "Layanan Kebersihan Kami" */
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    /* Ukuran menyesuaikan lebar layar */
+}
 
-    .kartu-wrap{                           /* Pembungkus empat kartu layanan */
-        display: grid;                     /* Susun dalam grid */
-        grid-template-columns: repeat(4, 1fr); /* Empat kolom sama lebar */
-        gap: 18px;                         /* Jarak antar kartu */
-        max-width: 1100px;                 /* Lebar maksimal */
-        margin: auto;                      /* Diletakkan di tengah */
-    }
+.layanan {
+    /* Area kartu-kartu layanan */
+    background: var(--mint);
+    /* Latar hijau mint */
+    padding: 34px 4% 50px;
+    /* Jarak dalam: atas 34px, kiri-kanan 4%, bawah 50px */
+}
 
-    .kartu{                                /* Satu kartu layanan */
-        background: #fff;                  /* Latar putih */
-        border-radius: 18px;               /* Sudut membulat */
-        overflow: hidden;                  /* Isi yang keluar dari sudut dipotong */
-        box-shadow: 0 10px 28px rgba(18, 48, 107, .13); /* Bayangan lembut di bawah kartu */
-        text-align: left;                  /* Tulisan rata kiri */
-        display: flex;                     /* Susun isi dengan flexbox */
-        flex-direction: column;            /* Isi disusun atas ke bawah */
-        border: 1px solid rgba(18, 48, 107, .08); /* Garis pinggir tipis samar */
-        transition: transform .2s ease, box-shadow .2s ease; /* Animasi halus saat kursor menyorot */
-    }
+.kartu-wrap {
+    /* Pembungkus empat kartu layanan */
+    display: grid;
+    /* Susun dalam grid */
+    grid-template-columns: repeat(4, 1fr);
+    /* Empat kolom sama lebar */
+    gap: 18px;
+    /* Jarak antar kartu */
+    max-width: 1100px;
+    /* Lebar maksimal */
+    margin: auto;
+    /* Diletakkan di tengah */
+}
 
-    .kartu:hover{                          /* Saat kursor di atas kartu */
-        transform: translateY(-5px);       /* Kartu naik 5px */
-        box-shadow: 0 16px 32px rgba(18, 48, 107, .18); /* Bayangan jadi lebih tebal */
-    }
+.kartu {
+    /* Satu kartu layanan */
+    background: #fff;
+    /* Latar putih */
+    border-radius: 18px;
+    /* Sudut membulat */
+    overflow: hidden;
+    /* Isi yang keluar dari sudut dipotong */
+    box-shadow: 0 10px 28px rgba(18, 48, 107, .13);
+    /* Bayangan lembut di bawah kartu */
+    text-align: left;
+    /* Tulisan rata kiri */
+    display: flex;
+    /* Susun isi dengan flexbox */
+    flex-direction: column;
+    /* Isi disusun atas ke bawah */
+    border: 1px solid rgba(18, 48, 107, .08);
+    /* Garis pinggir tipis samar */
+    transition: transform .2s ease, box-shadow .2s ease;
+    /* Animasi halus saat kursor menyorot */
+}
 
-    .kartu img {                           /* Foto di atas kartu */
-      height: 150px;                       /* Tinggi foto */
-      width: 100%;                         /* Selebar kartu */
-      object-fit: cover                    /* Foto memenuhi area tanpa gepeng (bagian lebih dipotong) */
-    }
+.kartu:hover {
+    /* Saat kursor di atas kartu */
+    transform: translateY(-5px);
+    /* Kartu naik 5px */
+    box-shadow: 0 16px 32px rgba(18, 48, 107, .18);
+    /* Bayangan jadi lebih tebal */
+}
 
-    .kartu div {                           /* Area teks di bawah foto kartu */
-      padding: 17px 16px 19px;             /* Jarak dalam */
-      display: flex;                       /* Susun dengan flexbox */
-      flex-direction: column;              /* Atas ke bawah */
-      flex: 1;                             /* Mengisi sisa tinggi kartu */
-      gap: 9px                             /* Jarak antar isi */
-    }
+.kartu img {
+    /* Foto di atas kartu */
+    height: 150px;
+    /* Tinggi foto */
+    width: 100%;
+    /* Selebar kartu */
+    object-fit: cover
+        /* Foto memenuhi area tanpa gepeng (bagian lebih dipotong) */
+}
 
-    .kartu h3 {                            /* Judul kartu (Cuci Sofa, dst) */
-      font-size: 1rem;                     /* Ukuran huruf */
-      color: var(--navy)                   /* Biru tua */
-    }
+.kartu div {
+    /* Area teks di bawah foto kartu */
+    padding: 17px 16px 19px;
+    /* Jarak dalam */
+    display: flex;
+    /* Susun dengan flexbox */
+    flex-direction: column;
+    /* Atas ke bawah */
+    flex: 1;
+    /* Mengisi sisa tinggi kartu */
+    gap: 9px
+        /* Jarak antar isi */
+}
 
-    .kartu p {                             /* Deskripsi singkat kartu */
-      font-size: .78rem;                   /* Ukuran huruf kecil */
-      line-height: 1.65;                   /* Jarak antar baris */
-      min-height: 48px                     /* Tinggi minimal agar kartu sejajar */
-    }
+.kartu h3 {
+    /* Judul kartu (Cuci Sofa, dst) */
+    font-size: 1rem;
+    /* Ukuran huruf */
+    color: var(--navy)
+        /* Biru tua */
+}
 
-    .kartu .harga-mulai {                  /* Kotak "Harga mulai dari" */
-      display: block;                      /* Berdiri satu baris */
-      background: #eaf6ff;                 /* Latar biru sangat muda */
-      color: var(--navy);                  /* Tulisan biru tua */
-      border-radius: 10px;                 /* Sudut membulat */
-      padding: 10px 11px;                  /* Jarak dalam */
-      font-size: .75rem;                   /* Ukuran huruf */
-      font-weight: 600;                    /* Agak tebal */
-      margin-top: 3px                      /* Jarak dari atas */
-    }
+.kartu p {
+    /* Deskripsi singkat kartu */
+    font-size: .78rem;
+    /* Ukuran huruf kecil */
+    line-height: 1.65;
+    /* Jarak antar baris */
+    min-height: 48px
+        /* Tinggi minimal agar kartu sejajar */
+}
 
-    .kartu .harga-mulai strong {           /* Angka harga (Rp80.000) */
-      display: block;                      /* Turun ke baris sendiri */
-      font-size: 1.15rem;                  /* Ukuran lebih besar */
-      color: var(--biru);                  /* Biru terang */
-      margin-top: 2px                      /* Jarak dari tulisan di atasnya */
-    }
+.kartu .harga-mulai {
+    /* Kotak "Harga mulai dari" */
+    display: block;
+    /* Berdiri satu baris */
+    background: #eaf6ff;
+    /* Latar biru sangat muda */
+    color: var(--navy);
+    /* Tulisan biru tua */
+    border-radius: 10px;
+    /* Sudut membulat */
+    padding: 10px 11px;
+    /* Jarak dalam */
+    font-size: .75rem;
+    /* Ukuran huruf */
+    font-weight: 600;
+    /* Agak tebal */
+    margin-top: 3px
+        /* Jarak dari atas */
+}
 
-    .kartu .rincian-harga {                /* Daftar rincian harga per ukuran */
-      list-style: none;                    /* Hilangkan titik daftar */
-      margin-top: 2px;                     /* Jarak dari atas */
-      border-top: 1px solid #e8edf4;       /* Garis pemisah tipis di atas */
-      padding-top: 9px;                    /* Jarak dalam atas */
-      display: grid;                       /* Susun dalam grid */
-      gap: 6px                             /* Jarak antar baris rincian */
-    }
+.kartu .harga-mulai strong {
+    /* Angka harga (Rp80.000) */
+    display: block;
+    /* Turun ke baris sendiri */
+    font-size: 1.15rem;
+    /* Ukuran lebih besar */
+    color: var(--biru);
+    /* Biru terang */
+    margin-top: 2px
+        /* Jarak dari tulisan di atasnya */
+}
 
-    .kartu .rincian-harga li {             /* Satu baris rincian harga */
-      display: flex;                       /* Nama di kiri, harga di kanan */
-      justify-content: space-between;      /* Dorong ke dua ujung */
-      gap: 8px;                            /* Jarak minimal antar keduanya */
-      font-size: .72rem;                   /* Ukuran huruf kecil */
-      line-height: 1.45                    /* Jarak antar baris */
-    }
+.kartu .rincian-harga {
+    /* Daftar rincian harga per ukuran */
+    list-style: none;
+    /* Hilangkan titik daftar */
+    margin-top: 2px;
+    /* Jarak dari atas */
+    border-top: 1px solid #e8edf4;
+    /* Garis pemisah tipis di atas */
+    padding-top: 9px;
+    /* Jarak dalam atas */
+    display: grid;
+    /* Susun dalam grid */
+    gap: 6px
+        /* Jarak antar baris rincian */
+}
 
-    .kartu .rincian-harga li span:last-child { /* Bagian paling kanan (angka harga) */
-      font-weight: 600;                    /* Agak tebal */
-      color: var(--navy);                  /* Biru tua */
-      white-space: nowrap                  /* Harga tidak boleh pecah ke baris baru */
-    }
+.kartu .rincian-harga li {
+    /* Satu baris rincian harga */
+    display: flex;
+    /* Nama di kiri, harga di kanan */
+    justify-content: space-between;
+    /* Dorong ke dua ujung */
+    gap: 8px;
+    /* Jarak minimal antar keduanya */
+    font-size: .72rem;
+    /* Ukuran huruf kecil */
+    line-height: 1.45
+        /* Jarak antar baris */
+}
 
-    .katalog-catatan {                     /* Kotak "Catatan harga" di bawah kartu */
-      max-width: 1100px;                   /* Lebar maksimal */
-      margin: 20px auto 0;                 /* Jarak atas 20px, di tengah, bawah 0 */
-      background: #fff;                    /* Latar putih */
-      border: 1px solid #d4e8f6;           /* Garis pinggir biru muda */
-      border-radius: 12px;                 /* Sudut membulat */
-      padding: 14px 16px;                  /* Jarak dalam */
-      font-size: .75rem;                   /* Ukuran huruf kecil */
-      line-height: 1.7;                    /* Jarak antar baris */
-      color: #40516d                       /* Warna teks abu kebiruan */
-    }
+.kartu .rincian-harga li span:last-child {
+    /* Bagian paling kanan (angka harga) */
+    font-weight: 600;
+    /* Agak tebal */
+    color: var(--navy);
+    /* Biru tua */
+    white-space: nowrap
+        /* Harga tidak boleh pecah ke baris baru */
+}
 
-    .katalog-catatan strong {              /* Tulisan tebal "Catatan harga:" */
-      color: var(--navy)                   /* Biru tua */
-    }
+.katalog-catatan {
+    /* Kotak "Catatan harga" di bawah kartu */
+    max-width: 1100px;
+    /* Lebar maksimal */
+    margin: 20px auto 0;
+    /* Jarak atas 20px, di tengah, bawah 0 */
+    background: #fff;
+    /* Latar putih */
+    border: 1px solid #d4e8f6;
+    /* Garis pinggir biru muda */
+    border-radius: 12px;
+    /* Sudut membulat */
+    padding: 14px 16px;
+    /* Jarak dalam */
+    font-size: .75rem;
+    /* Ukuran huruf kecil */
+    line-height: 1.7;
+    /* Jarak antar baris */
+    color: #40516d
+        /* Warna teks abu kebiruan */
+}
 
-     /* CARA PEMESANAN: 4 langkah */
-    .cara-judul {                          /* Bar judul "Cara Pemesanan" */
-      background: var(--biru-muda);        /* Latar biru muda */
-      text-align: center;                  /* Tulisan di tengah */
-      padding: 26px 4%;                    /* Jarak dalam */
-      color: #fff                          /* Tulisan putih */
-    }
+.katalog-catatan strong {
+    /* Tulisan tebal "Catatan harga:" */
+    color: var(--navy)
+        /* Biru tua */
+}
 
-    .cara-judul small {                    /* Tulisan kecil "CARA PEMESANAN" */
-      font-size: .7rem;                    /* Ukuran huruf kecil */
-      letter-spacing: 1px                  /* Jarak antar huruf */
-    }
+/* CARA PEMESANAN: 4 langkah */
+.cara-judul {
+    /* Bar judul "Cara Pemesanan" */
+    background: var(--biru-muda);
+    /* Latar biru muda */
+    text-align: center;
+    /* Tulisan di tengah */
+    padding: 26px 4%;
+    /* Jarak dalam */
+    color: #fff
+        /* Tulisan putih */
+}
 
-    .cara-judul h2 {                       /* Judul "MUDAH DAN CEPAT" */
-      font-size: clamp(1.3rem, 3vw, 1.8rem) /* Ukuran menyesuaikan lebar layar */
-    }
+.cara-judul small {
+    /* Tulisan kecil "CARA PEMESANAN" */
+    font-size: .7rem;
+    /* Ukuran huruf kecil */
+    letter-spacing: 1px
+        /* Jarak antar huruf */
+}
 
-    .cara {
-    background: var(--mint); 
+.cara-judul h2 {
+    /* Judul "MUDAH DAN CEPAT" */
+    font-size: clamp(1.3rem, 3vw, 1.8rem)
+        /* Ukuran menyesuaikan lebar layar */
+}
+
+.cara {
+    background: var(--mint);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 22px;
@@ -558,650 +874,1364 @@ input:not(:placeholder-shown):valid ~ .ok { /* Pesan .ok di bawah kolom yang ben
     align-content: center;
 }
 
-    .cara .ikon {                          /* Lingkaran ikon tiap langkah */
-      width: 62px;                         /* Lebar lingkaran */
-      height: 62px;                        /* Tinggi lingkaran */
-      border: 2px solid var(--navy);       
-      border-radius: 50%;                  
-      margin: 0 auto 10px;                 
-      display: grid;                       /* Pakai grid... */
-      place-items: center;                 /* ...agar ikon tepat di tengah lingkaran */
-      font-size: 1.6rem                    
-    }
+.cara .ikon {
+    /* Lingkaran ikon tiap langkah */
+    width: 62px;
+    /* Lebar lingkaran */
+    height: 62px;
+    /* Tinggi lingkaran */
+    border: 2px solid var(--navy);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: grid;
+    /* Pakai grid... */
+    place-items: center;
+    /* ...agar ikon tepat di tengah lingkaran */
+    font-size: 1.6rem
+}
 
-    .cara .no {                            /* Lingkaran kecil nomor langkah */
-      width: 22px;                         
-      height: 22px;                        
-      border-radius: 50%;                  
-      background: var(--navy);             
-      color: #fff;
-      font-size: .7rem;                    
-      display: grid;                       
-      place-items: center;                 
-      margin: 0 auto 8px                   
-    }
+.cara .no {
+    /* Lingkaran kecil nomor langkah */
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: .7rem;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 8px
+}
 
-    .cara h4 {                             /* Judul tiap langkah */
-      font-size: .9rem;                    
-      color: var(--navy);                  
-    }
+.cara h4 {
+    /* Judul tiap langkah */
+    font-size: .9rem;
+    color: var(--navy);
+}
 
-    .cara p {                              /* Penjelasan tiap langkah */
-      font-size: .75rem;                   
-      margin-top: 4px                      
-    }
+.cara p {
+    /* Penjelasan tiap langkah */
+    font-size: .75rem;
+    margin-top: 4px
+}
 
-    /* ALASAN / ULASAN PELANGGAN: kenapa memilih kami */
-    .alasan {                              /* Bagian "Kenapa memilih kami" */
-        background: var(--mint);             
-        padding: 40px 4% 50px                
-    }
+/* ALASAN / ULASAN PELANGGAN: kenapa memilih kami */
+.alasan {
+    /* Bagian "Kenapa memilih kami" */
+    background: var(--mint);
+    padding: 40px 4% 50px
+}
 
-    .alasan small {                        /* Tulisan kecil "KENAPA MEMILIH KAMI?" */
-      font-size: .85rem                    
-    }
+.alasan small {
+    /* Tulisan kecil "KENAPA MEMILIH KAMI?" */
+    font-size: .85rem
+}
 
-    .alasan h2 {                           /* Judul besar bagian alasan */
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem); /* Ukuran menyesuaikan lebar layar */
-      color: #111;                         
-      max-width: 520px;                    
-      margin: 6px 0 12px                   
-    }
+.alasan h2 {
+    /* Judul besar bagian alasan */
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    /* Ukuran menyesuaikan lebar layar */
+    color: #111;
+    max-width: 520px;
+    margin: 6px 0 12px
+}
 
-    .alasan>p {                            /* Paragraf yang langsung berada di bawah .alasan */
-      font-size: .85rem;                   
-      max-width: 520px                     
-    }
+.alasan>p {
+    /* Paragraf yang langsung berada di bawah .alasan */
+    font-size: .85rem;
+    max-width: 520px
+}
 
-    .alasan-list {                         /* Kotak putih berisi lima alasan */
-      display: grid;
-      grid-template-columns: repeat(5, 1fr); /* Lima kolom sama lebar */
-      margin-top: 26px;                    /* Jarak dari paragraf */
-      background: #fff;                    
-      border-radius: 12px;                 
-      padding: 16px 0                      
-    }
+.alasan-list {
+    /* Kotak putih berisi lima alasan */
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    /* Lima kolom sama lebar */
+    margin-top: 26px;
+    /* Jarak dari paragraf */
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 0
+}
 
-    .alasan-list div {                     /* Satu alasan */
-      text-align: center;                  
-      padding: 6px 14px;                   
-      border-right: 1px solid #ccd;        
-      font-size: .7rem                     
-    }
+.alasan-list div {
+    /* Satu alasan */
+    text-align: center;
+    padding: 6px 14px;
+    border-right: 1px solid #ccd;
+    font-size: .7rem
+}
 
-    .alasan-list div:last-child {          /* Alasan paling akhir */
-      border: 0                            
-    }
+.alasan-list div:last-child {
+    /* Alasan paling akhir */
+    border: 0
+}
 
-    .alasan-list span {                    /* Ikon tiap alasan */
-      display: block;                      
-      font-size: 1.5rem                    
-    }
+.alasan-list span {
+    /* Ikon tiap alasan */
+    display: block;
+    font-size: 1.5rem
+}
 
-    .alasan-list b {                       /* Judul tebal tiap alasan */
-      display: block;                      
-      margin: 4px 0;                       
-      font-size: .75rem;                   
-      color: var(--navy)                   
-    }
+.alasan-list b {
+    /* Judul tebal tiap alasan */
+    display: block;
+    margin: 4px 0;
+    font-size: .75rem;
+    color: var(--navy)
+}
 
-    /* FOOTER: info brand, navigasi (Beranda, Layanan, dll) dan tombol Order Now */
-    footer {                               /* Bagian paling bawah halaman */
-      background: var(--biru);             
-      color: #fff;
-      padding: 24px 4%;                    
-      display: grid;                       
-      grid-template-columns: 1.2fr 1fr 2fr; /* Tiga kolom dengan lebar berbeda */
-      gap: 20px;                           
-      align-items: center                  
-    }
+/* FOOTER: info brand, navigasi (Beranda, Layanan, dll) dan tombol Order Now */
+footer {
+    /* Bagian paling bawah halaman */
+    background: var(--biru);
+    color: #fff;
+    padding: 24px 4%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 2fr;
+    /* Tiga kolom dengan lebar berbeda */
+    gap: 20px;
+    align-items: center
+}
 
-    footer h4 {                            /* Judul di footer */
-      font-size: .95rem;                   
-      margin-bottom: 4px                   
-    }
+footer h4 {
+    /* Judul di footer */
+    font-size: .95rem;
+    margin-bottom: 4px
+}
 
-    footer p,                              /* Paragraf di footer */
-    footer a {                             /* dan link di footer */
-      font-size: .75rem;                   /* Ukuran huruf kecil */
-      display: block;                      /* Tiap link satu baris */
-      line-height: 1.7                     
-    }
+footer p,
+/* Paragraf di footer */
+footer a {
+    /* dan link di footer */
+    font-size: .75rem;
+    /* Ukuran huruf kecil */
+    display: block;
+    /* Tiap link satu baris */
+    line-height: 1.7
+}
 
-    .footer-cta {                          /* Kotak biru tua berisi tombol Order Now */
-      background: var(--navy);             
-      border-radius: 10px;                 
-      display: flex;                       
-      align-items: center;                 /* Sejajar di tengah secara vertikal */
-      justify-content: space-between;      /* Tulisan di kiri, tombol di kanan */
-      padding: 12px 16px;                  
-      gap: 12px                            
-    }
+.footer-cta {
+    /* Kotak biru tua berisi tombol Order Now */
+    background: var(--navy);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    /* Sejajar di tengah secara vertikal */
+    justify-content: space-between;
+    /* Tulisan di kiri, tombol di kanan */
+    padding: 12px 16px;
+    gap: 12px
+}
 
-    .footer-cta strong {                   /* Tulisan BETTER CALL CLEANER di kotak ini */
-        font-size: 1.1rem                    
-    }
+.footer-cta strong {
+    /* Tulisan BETTER CALL CLEANER di kotak ini */
+    font-size: 1.1rem
+}
 
-    .btn-order {                           /* Gaya tombol Order Now (nama class ini belum cocok dengan HTML, yang memakai button-order) */
-        background: #fff;
-        color: var(--navy);                  
-        padding: 12px 22px;                  
-        font-weight: 700;                    
-        border-radius: 6px;                  
-        font-size: .85rem;                   
-        white-space: nowrap                  /* Tulisan tidak boleh pecah baris */
-    }
+.btn-order {
+    /* Gaya tombol Order Now (nama class ini belum cocok dengan HTML, yang memakai button-order) */
+    background: #fff;
+    color: var(--navy);
+    padding: 12px 22px;
+    font-weight: 700;
+    border-radius: 6px;
+    font-size: .85rem;
+    white-space: nowrap
+        /* Tulisan tidak boleh pecah baris */
+}
+
+.button-ulasan {
+    /* Tombol Beri Ulasan di footer (buka tab baru) */
+    display: inline-block;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: .85rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.button-ulasan:hover {
+    background: #fff;
+    color: var(--navy);
+}
 
 /* HALAMAN PEMESANAN */
-.order-page {                              /* Pembungkus seluruh halaman formulir pemesanan */
-    min-height: 100vh;                     
-    min-height: 100dvh; 
-    background: #eef5fd;                   
-    padding: 30px 4% 50px;                 
+.order-page {
+    /* Pembungkus seluruh halaman formulir pemesanan */
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #eef5fd;
+    padding: 30px 4% 50px;
 }
 
-.order-page>h1 {                           /* Judul "Pesan Sekarang" */
-    text-align: center;                    
-    color: var(--navy);                    
-    font-size: clamp(1.6rem, 4vw, 2.4rem); /* Ukuran menyesuaikan lebar layar */
-}
-
-.order-page>p {                            /* Kalimat di bawah judul */
+.order-page>h1 {
+    /* Judul "Pesan Sekarang" */
     text-align: center;
-    margin: 6px 0 10px;                    /* Jarak atas 6px, bawah 10px */
+    color: var(--navy);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    /* Ukuran menyesuaikan lebar layar */
 }
 
-.order-page .garis {                       /* Garis kecil dekorasi di bawah judul */
-    width: 60px;                           
-    height: 3px;                           
-    background: var(--biru);               
-    margin: 0 auto 26px;                   /* Di tengah, jarak bawah 26px */
+.order-page>p {
+    /* Kalimat di bawah judul */
+    text-align: center;
+    margin: 6px 0 10px;
+    /* Jarak atas 6px, bawah 10px */
 }
 
-.button-kembali {                          /* Tombol "Kembali" */
-    display: inline-block;                 /* Lebar sesuai isi tapi bisa diatur jaraknya */
-    margin-bottom: 14px;                   
-    color: var(--navy);                    
-    font-weight: 600;                      
-    font-size: .9rem;                      
+.order-page .garis {
+    /* Garis kecil dekorasi di bawah judul */
+    width: 60px;
+    height: 3px;
+    background: var(--biru);
+    margin: 0 auto 26px;
+    /* Di tengah, jarak bawah 26px */
+}
+
+.button-kembali {
+    /* Tombol "Kembali" */
+    display: inline-block;
+    /* Lebar sesuai isi tapi bisa diatur jaraknya */
+    margin-bottom: 14px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: .9rem;
 }
 
 /* KARTU UTAMA */
-.order-card {                              /* Kartu putih besar berisi panel kiri + formulir */
-    max-width: 1300px;                     
-    margin: auto;                          
-    background: #fff;                      
+.order-card {
+    /* Kartu putih besar berisi panel kiri + formulir */
+    max-width: 1300px;
+    margin: auto;
+    background: #fff;
     border-radius: 22px;
-    padding: 6px;                          
-    display: grid;                         
-    grid-template-columns: 360px minmax(0, 1fr); /* Kolom kiri tetap 360px, kolom kanan mengisi sisanya */
-    gap: 34px;                             
-    align-items: stretch;                  /* Kedua kolom sama tinggi */
-    box-shadow: 0 8px 30px rgba(18, 48, 107, .12); 
+    padding: 6px;
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    /* Kolom kiri tetap 360px, kolom kanan mengisi sisanya */
+    gap: 34px;
+    align-items: stretch;
+    /* Kedua kolom sama tinggi */
+    box-shadow: 0 8px 30px rgba(18, 48, 107, .12);
 }
 
 /* PANEL KIRI */
-.panel-kiri {                              /* Panel biru tua di kiri */
-    background: #0b3a80;                 /* Latar biru tua */
-    color: #fff;                         /* Tulisan putih */
-    border-radius: 18px;                   /* Sudut membulat */
-    padding: 28px 28px 0;                  /* Jarak dalam (bawah 0 supaya foto menempel) */
-    display: flex;                         /* Susun dengan flexbox */
-    flex-direction: column;                /* Atas ke bawah */
-    overflow: hidden;                      /* Isi yang keluar dipotong */
-    min-width: 0;                          /* Boleh mengecil jika ruang sempit */
+.panel-kiri {
+    /* Panel biru tua di kiri */
+    background: #0b3a80;
+    /* Latar biru tua */
+    color: #fff;
+    /* Tulisan putih */
+    border-radius: 18px;
+    /* Sudut membulat */
+    padding: 28px 28px 0;
+    /* Jarak dalam (bawah 0 supaya foto menempel) */
+    display: flex;
+    /* Susun dengan flexbox */
+    flex-direction: column;
+    /* Atas ke bawah */
+    overflow: hidden;
+    /* Isi yang keluar dipotong */
+    min-width: 0;
+    /* Boleh mengecil jika ruang sempit */
 }
 
-.tag {                                     /* Label kecil "BETTER CALL CLEANER" */
-    background: rgba(255, 255, 255, .15);  /* Latar putih transparan */
-    align-self: flex-start;                /* Lebar hanya sebesar isinya, rata kiri */
-    padding: 6px 14px;                     
-    border-radius: 20px;                   
-    font-size: .75rem;                     
-    font-weight: 600;                      
+.tag {
+    /* Label kecil "BETTER CALL CLEANER" */
+    background: rgba(255, 255, 255, .15);
+    /* Latar putih transparan */
+    align-self: flex-start;
+    /* Lebar hanya sebesar isinya, rata kiri */
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
 }
 
-.panel-kiri h2 {                           /* Judul di panel kiri */
-    font-size: 1.5rem;                     
-    margin: 18px 0 10px;                   
+.panel-kiri h2 {
+    /* Judul di panel kiri */
+    font-size: 1.5rem;
+    margin: 18px 0 10px;
 }
 
-.panel-kiri>p {                            /* Paragraf langsung di panel kiri */
-    font-size: .85rem;                     
-    line-height: 1.6;                      
-    padding-bottom: 16px;                  
-    border-bottom: 1px solid rgba(255, 255, 255, .3); 
-    margin-bottom: 16px;                   
+.panel-kiri>p {
+    /* Paragraf langsung di panel kiri */
+    font-size: .85rem;
+    line-height: 1.6;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .3);
+    margin-bottom: 16px;
 }
 
 /* DAFTAR KEUNGGULAN */
-.daftar-keunggulan {                       /* Pembungkus tiga keunggulan */
-    display: flex;                         /* Susun dengan flexbox */
-    flex-direction: column;                /* Atas ke bawah */
-    gap: 14px;                             
+.daftar-keunggulan {
+    /* Pembungkus tiga keunggulan */
+    display: flex;
+    /* Susun dengan flexbox */
+    flex-direction: column;
+    /* Atas ke bawah */
+    gap: 14px;
 }
 
-.Keunggulan-formulir {                     /* Satu keunggulan (ikon + tulisan) */
-    display: flex;                         /* Ikon di kiri, tulisan di kanan */
-    gap: 12px;                             
-    align-items: center;                   
-    margin: 0;                             
+.Keunggulan-formulir {
+    /* Satu keunggulan (ikon + tulisan) */
+    display: flex;
+    /* Ikon di kiri, tulisan di kanan */
+    gap: 12px;
+    align-items: center;
+    margin: 0;
 }
 
-.Keunggulan-formulir i {                   /* Kotak ikon */
-    font-style: normal;                    /* Ikon tidak miring */
-    background: #fff;                    /* Latar putih */
-    color: #0b3a80;                      /* Ikon biru tua */
-    border-radius: 10px;                   /* Sudut membulat */
-    width: 44px;                           /* Lebar kotak */
-    height: 44px;                          /* Tinggi kotak */
-    display: grid;                         /* Pakai grid... */
-    place-items: center;                   /* ...agar ikon di tengah kotak */
-    flex-shrink: 0;                        /* Kotak tidak boleh mengecil */
+.Keunggulan-formulir i {
+    /* Kotak ikon */
+    font-style: normal;
+    /* Ikon tidak miring */
+    background: #fff;
+    /* Latar putih */
+    color: #0b3a80;
+    /* Ikon biru tua */
+    border-radius: 10px;
+    /* Sudut membulat */
+    width: 44px;
+    /* Lebar kotak */
+    height: 44px;
+    /* Tinggi kotak */
+    display: grid;
+    /* Pakai grid... */
+    place-items: center;
+    /* ...agar ikon di tengah kotak */
+    flex-shrink: 0;
+    /* Kotak tidak boleh mengecil */
 }
 
-.Keunggulan-formulir b {                   /* Judul tebal keunggulan */
-    display: block;                        /* Satu baris */
-    font-size: .9rem;                      
+.Keunggulan-formulir b {
+    /* Judul tebal keunggulan */
+    display: block;
+    /* Satu baris */
+    font-size: .9rem;
 }
 
-.Keunggulan-formulir small {               /* Keterangan kecil keunggulan */
-    font-size: .72rem;                     /* Ukuran huruf kecil */
+.Keunggulan-formulir small {
+    /* Keterangan kecil keunggulan */
+    font-size: .72rem;
+    /* Ukuran huruf kecil */
 }
 
 /* FOTO DI BAGIAN PALING BAWAH */
-.panel-kiri img {                          /* Foto sofa di panel kiri */
-    margin-top: auto;                      /* Didorong ke bagian paling bawah panel */
-    border-radius: 12px 12px 0 0;          /* Hanya sudut atas yang membulat */
-    height: 230px;                         /* Tinggi foto */
-    width: 100%;                           /* Selebar panel */
-    object-fit: cover;                     /* Foto memenuhi area tanpa gepeng */
-    flex-shrink: 0;                        /* Foto tidak boleh mengecil */
+.panel-kiri img {
+    /* Foto sofa di panel kiri */
+    margin-top: auto;
+    /* Didorong ke bagian paling bawah panel */
+    border-radius: 12px 12px 0 0;
+    /* Hanya sudut atas yang membulat */
+    height: 230px;
+    /* Tinggi foto */
+    width: 100%;
+    /* Selebar panel */
+    object-fit: cover;
+    /* Foto memenuhi area tanpa gepeng */
+    flex-shrink: 0;
+    /* Foto tidak boleh mengecil */
 }
 
 /* FORMULIR KANAN */
-.isi-formulir {                            /* Area formulir di kanan */
-    padding: 26px 28px 20px 0;             /* Jarak dalam: atas 26, kanan 28, bawah 20, kiri 0 */
-    min-width: 0;                          /* Boleh mengecil jika ruang sempit */
+.isi-formulir {
+    /* Area formulir di kanan */
+    padding: 26px 28px 20px 0;
+    /* Jarak dalam: atas 26, kanan 28, bawah 20, kiri 0 */
+    min-width: 0;
+    /* Boleh mengecil jika ruang sempit */
 }
 
-.isi-formulir h3 {                         /* Judul "Formulir Pemesanan" */
-    color: var(--navy);                    
-    font-size: 1.15rem;                    
+.isi-formulir h3 {
+    /* Judul "Formulir Pemesanan" */
+    color: var(--navy);
+    font-size: 1.15rem;
 }
 
-.isi-formulir .sub {                       /* Kalimat di bawah judul formulir */
-    font-size: .8rem;                      
-    padding-bottom: 12px;                  
-    border-bottom: 1px solid #e3e8ef;      /* Garis pemisah di bawah */
-    margin-bottom: 14px;                   
+.isi-formulir .sub {
+    /* Kalimat di bawah judul formulir */
+    font-size: .8rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e3e8ef;
+    /* Garis pemisah di bawah */
+    margin-bottom: 14px;
 }
 
 /* GRID FORMULIR */
-.grid2 {                                   /* Pembungkus semua kolom isian formulir */
-    display: grid;                         /* Susun dalam grid */
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Dua kolom sama lebar */
+.grid2 {
+    /* Pembungkus semua kolom isian formulir */
+    display: grid;
+    /* Susun dalam grid */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Dua kolom sama lebar */
     grid-template-areas:
-        "nama telepon"                     /* Baris 1: Nama (kiri), WhatsApp (kanan) */
-        "layanan layanan"                  /* Baris 2: Jenis layanan selebar dua kolom */
-        "jumlah tanggal"                   /* Baris 3: Jumlah (kiri), Tanggal (kanan) */
-        "waktu upload"                     /* Baris 4: Waktu (kiri), Upload foto (kanan) */
-        "alamat upload"                    /* Baris 5: Alamat (kiri), Upload foto lanjutan (kanan) */
-        "pembayaran .";                    /* Baris 6: Pembayaran (kiri), kanan kosong */
-    gap: 14px 20px;                        /* Jarak antar baris 14px, antar kolom 20px */
-    align-items: start;                    /* Isi rata ke atas pada tiap sel */
+        "nama telepon"
+        /* Baris 1: Nama (kiri), WhatsApp (kanan) */
+        "layanan layanan"
+        /* Baris 2: Jenis layanan selebar dua kolom */
+        "jumlah tanggal"
+        /* Baris 3: Jumlah (kiri), Tanggal (kanan) */
+        "waktu upload"
+        /* Baris 4: Waktu (kiri), Upload foto (kanan) */
+        "alamat upload"
+        /* Baris 5: Alamat (kiri), Upload foto lanjutan (kanan) */
+        "pembayaran .";
+    /* Baris 6: Pembayaran (kiri), kanan kosong */
+    gap: 14px 20px;
+    /* Jarak antar baris 14px, antar kolom 20px */
+    align-items: start;
+    /* Isi rata ke atas pada tiap sel */
 }
 
 /* NAMA DAN WHATSAPP */
-.grid2>.field-order:nth-child(1) {         /* Kolom isian urutan ke-1 (Nama Lengkap) */
-    grid-area: nama;                       /* Ditempatkan di area "nama" */
+.grid2>.field-order:nth-child(1) {
+    /* Kolom isian urutan ke-1 (Nama Lengkap) */
+    grid-area: nama;
+    /* Ditempatkan di area "nama" */
 }
 
-.grid2>.field-order:nth-child(2) {         /* Kolom isian urutan ke-2 (Nomor WhatsApp) */
-    grid-area: telepon;                    /* Ditempatkan di area "telepon" */
+.grid2>.field-order:nth-child(2) {
+    /* Kolom isian urutan ke-2 (Nomor WhatsApp) */
+    grid-area: telepon;
+    /* Ditempatkan di area "telepon" */
 }
 
 /* PILIH LAYANAN */
-.grid2>.full {                             /* Kolom yang ber-class "full" (Pilih Jenis Layanan) */
-    grid-area: layanan;                    /* Ditempatkan di area "layanan" */
+.grid2>.full {
+    /* Kolom yang ber-class "full" (Pilih Jenis Layanan) */
+    grid-area: layanan;
+    /* Ditempatkan di area "layanan" */
 }
 
 /* JUMLAH DAN TANGGAL */
-.grid2>.field-order:nth-child(4) {         /* Urutan ke-4 (Jumlah atau Ukuran) */
-    grid-area: jumlah;                     /* Area "jumlah" */
+.grid2>.field-order:nth-child(4) {
+    /* Urutan ke-4 (Jumlah atau Ukuran) */
+    grid-area: jumlah;
+    /* Area "jumlah" */
 }
 
-.grid2>.field-order:nth-child(5) {         /* Urutan ke-5 (Tanggal Pemesanan) */
-    grid-area: tanggal;                    /* Area "tanggal" */
+.grid2>.field-order:nth-child(5) {
+    /* Urutan ke-5 (Tanggal Pemesanan) */
+    grid-area: tanggal;
+    /* Area "tanggal" */
 }
 
 /* WAKTU DAN UPLOAD */
-.grid2>.field-order:nth-child(6) {         /* Urutan ke-6 (Waktu Layanan) */
-    grid-area: waktu;                      /* Area "waktu" */
+.grid2>.field-order:nth-child(6) {
+    /* Urutan ke-6 (Waktu Layanan) */
+    grid-area: waktu;
+    /* Area "waktu" */
 }
 
-.grid2>.upload-field {                     /* Kolom Unggah Foto Kondisi */
-    grid-area: upload;                     /* Area "upload" (memanjang ke bawah dua baris) */
+.grid2>.upload-field {
+    /* Kolom Unggah Foto Kondisi */
+    grid-area: upload;
+    /* Area "upload" (memanjang ke bawah dua baris) */
 }
 
 /* ALAMAT DAN PEMBAYARAN */
-.grid2>.field-order:nth-child(8) {         /* Urutan ke-8 (Alamat Lengkap) */
-    grid-area: alamat;                     /* Area "alamat" */
+.grid2>.field-order:nth-child(8) {
+    /* Urutan ke-8 (Alamat Lengkap) */
+    grid-area: alamat;
+    /* Area "alamat" */
 }
 
-.grid2>.field-order:nth-child(9) {         /* Urutan ke-9 (Pilih Pembayaran) */
-    grid-area: pembayaran;                 /* Area "pembayaran" */
+.grid2>.field-order:nth-child(9) {
+    /* Urutan ke-9 (Pilih Pembayaran) */
+    grid-area: pembayaran;
+    /* Area "pembayaran" */
 }
 
 /* LABEL DAN INPUT */
-label.lbl {                                /* Tulisan label di atas tiap kolom isian */
-    display: block;                        /* Satu baris sendiri */
-    font-size: .8rem;                      
-    font-weight: 600;                      
-    margin-bottom: 5px;                    
-    color: var(--navy);                    
+label.lbl {
+    /* Tulisan label di atas tiap kolom isian */
+    display: block;
+    /* Satu baris sendiri */
+    font-size: .8rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--navy);
 }
 
-label.lbl em {                             /* Tanda bintang wajib diisi (jika dipakai) */
-    color: #e03;                           
-    font-style: normal;                    
+label.lbl em {
+    /* Tanda bintang wajib diisi (jika dipakai) */
+    color: #e03;
+    font-style: normal;
 }
 
-.input {                                   /* Gaya semua kolom isian formulir pemesanan */
-    width: 100%;                           
-    border: 1px solid #cfd6e0;             /* Garis pinggir abu muda */
-    border-radius: 8px;                    /* Sudut membulat */
-    padding: 11px 12px;                    
-    font: inherit;                         
-    font-size: .85rem;                     
-    background: #fff;                      
-    box-sizing: border-box;                
+.input {
+    /* Gaya semua kolom isian formulir pemesanan */
+    width: 100%;
+    border: 1px solid #cfd6e0;
+    /* Garis pinggir abu muda */
+    border-radius: 8px;
+    /* Sudut membulat */
+    padding: 11px 12px;
+    font: inherit;
+    font-size: .85rem;
+    background: #fff;
+    box-sizing: border-box;
 }
 
-textarea.input {                           /* Kolom alamat (kotak tulisan besar) */
-    height: 68px;                          /* Tinggi awal */
-    resize: vertical;                      /* Hanya boleh ditarik membesar ke bawah */
+textarea.input {
+    /* Kolom alamat (kotak tulisan besar) */
+    height: 68px;
+    /* Tinggi awal */
+    resize: vertical;
+    /* Hanya boleh ditarik membesar ke bawah */
 }
 
 /* PILIH LAYANAN */
-.pilih-layanan {                           /* Pembungkus empat pilihan layanan */
-    display: grid;                         
-    grid-template-columns: repeat(4, 1fr); /* Empat kolom sama lebar */
-    gap: 10px;                             
+.pilih-layanan {
+    /* Pembungkus empat pilihan layanan */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Empat kolom sama lebar */
+    gap: 10px;
 }
 
-.pilih-layanan label {                     /* Tiap pilihan layanan */
-    cursor: pointer;                       /* Kursor berbentuk tangan saat disorot */
+.pilih-layanan label {
+    /* Tiap pilihan layanan */
+    cursor: pointer;
+    /* Kursor berbentuk tangan saat disorot */
 }
 
-.pilih-layanan input {                     /* Checkbox asli */
-    position: absolute;                    /* Dikeluarkan dari alur tata letak... */
-    opacity: 0;                            /* ...dan dibuat tak terlihat (yang tampil hanya kotak tulisannya) */
+.pilih-layanan input {
+    /* Checkbox asli */
+    position: absolute;
+    /* Dikeluarkan dari alur tata letak... */
+    opacity: 0;
+    /* ...dan dibuat tak terlihat (yang tampil hanya kotak tulisannya) */
 }
 
-.pilih-layanan span {                      /* Kotak tulisan tiap pilihan (Cuci Sofa, dst) */
-    display: block;                        /* Satu blok */
-    text-align: center;                    
-    border: 1.5px solid #cfd6e0;         /* Garis pinggir abu muda */
-    border-radius: 10px;                   
-    padding: 10px 4px;                     
-    font-size: .8rem;                      
-    font-weight: 500;                      
+.pilih-layanan span {
+    /* Kotak tulisan tiap pilihan (Cuci Sofa, dst) */
+    display: block;
+    /* Satu blok */
+    text-align: center;
+    border: 1.5px solid #cfd6e0;
+    /* Garis pinggir abu muda */
+    border-radius: 10px;
+    padding: 10px 4px;
+    font-size: .8rem;
+    font-weight: 500;
 }
 
-.pilih-layanan input:checked+span {        /* Kotak tulisan saat checkbox-nya dicentang */
-    background: var(--navy);               
-    color: #fff;                           
-    border-color: var(--navy);             
+.pilih-layanan input:checked+span {
+    /* Kotak tulisan saat checkbox-nya dicentang */
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
 }
 
-.pilih-layanan input:focus-visible+span {  /* Saat dipilih lewat keyboard */
-    outline: 2px solid var(--biru);        /* Garis sorot biru */
-    outline-offset: 2px;                   /* Dengan jarak 2px dari kotak */
+.pilih-layanan input:focus-visible+span {
+    /* Saat dipilih lewat keyboard */
+    outline: 2px solid var(--biru);
+    /* Garis sorot biru */
+    outline-offset: 2px;
+    /* Dengan jarak 2px dari kotak */
 }
 
 /* UPLOAD FOTO */
-.upload-field {                            /* Pembungkus kolom unggah foto */
-    min-width: 0;                          /* Boleh mengecil jika ruang sempit */
+.upload-field {
+    /* Pembungkus kolom unggah foto */
+    min-width: 0;
+    /* Boleh mengecil jika ruang sempit */
 }
 
-.upload {                                  /* Kotak putus-putus untuk unggah foto */
-    border: 2px dashed #9fb3d4;            /* Garis pinggir putus-putus */
-    border-radius: 10px;                   /* Sudut membulat */
-    background: #f5f9ff;                   /* Latar biru sangat muda */
-    text-align: center;                    /* Tulisan di tengah */
-    padding: 18px 14px;                    /* Jarak dalam */
-    font-size: .8rem;                      /* Ukuran huruf */
-    font-weight: 500;                      /* Ketebalan sedang */
-    display: block;                        /* Satu blok */
-    cursor: pointer;                       /* Kursor berbentuk tangan */
+.upload {
+    /* Kotak putus-putus untuk unggah foto */
+    border: 2px dashed #9fb3d4;
+    /* Garis pinggir putus-putus */
+    border-radius: 10px;
+    /* Sudut membulat */
+    background: #f5f9ff;
+    /* Latar biru sangat muda */
+    text-align: center;
+    /* Tulisan di tengah */
+    padding: 18px 14px;
+    /* Jarak dalam */
+    font-size: .8rem;
+    /* Ukuran huruf */
+    font-weight: 500;
+    /* Ketebalan sedang */
+    display: block;
+    /* Satu blok */
+    cursor: pointer;
+    /* Kursor berbentuk tangan */
 }
 
-.upload span {                             /* Elemen span di dalam kotak unggah */
-    font-size: 2rem;                       
-    display: block;                        /* Satu baris */
+.upload span {
+    /* Elemen span di dalam kotak unggah */
+    font-size: 2rem;
+    display: block;
+    /* Satu baris */
 }
 
-.upload input {                            /* Tombol pilih file */
-    display: block;                        /* Satu baris */
-    margin: 10px auto 0;                   /* Di tengah, jarak atas 10px */
-    font-size: .75rem;                     /* Ukuran huruf kecil */
-    max-width: 100%;                       /* Tidak boleh melebihi kotak */
+.upload input {
+    /* Tombol pilih file */
+    display: block;
+    /* Satu baris */
+    margin: 10px auto 0;
+    /* Di tengah, jarak atas 10px */
+    font-size: .75rem;
+    /* Ukuran huruf kecil */
+    max-width: 100%;
+    /* Tidak boleh melebihi kotak */
 }
 
 /* TOMBOL KIRIM */
-
-.button-kirim {                            /* Tombol "Pesan Sekarang" di formulir */
-    display: block;                        /* Selebar formulir */
-    text-align: center;                    /* Tulisan di tengah */
-    background: var(--navy);               /* Latar biru tua */
-    color: #fff;                           /* Tulisan putih */
-    font-weight: 600;                      /* Agak tebal */
-    padding: 13px;                         /* Jarak dalam */
-    border-radius: 30px;                   /* Sudut sangat membulat (bentuk pil) */
-    margin-top: 6px;                       /* Jarak dari atas */
-    text-decoration: none;                 /* Tanpa garis bawah */
+.button-kirim {
+    /* Tombol "Pesan Sekarang" di formulir */
+    display: block;
+    /* Selebar formulir */
+    text-align: center;
+    /* Tulisan di tengah */
+    background: var(--navy);
+    /* Latar biru tua */
+    color: #fff;
+    /* Tulisan putih */
+    font-weight: 600;
+    /* Agak tebal */
+    padding: 13px;
+    /* Jarak dalam */
+    border-radius: 30px;
+    /* Sudut sangat membulat (bentuk pil) */
+    margin-top: 6px;
+    /* Jarak dari atas */
+    text-decoration: none;
+    /* Tanpa garis bawah */
 }
 
-.aman {                                    /* Tulisan "Data Anda Aman..." di bawah tombol */
-    text-align: center;                    
-    font-size: .75rem;                     
-    margin-top: 10px;                      
+.aman {
+    /* Tulisan "Data Anda Aman..." di bawah tombol */
+    text-align: center;
+    font-size: .75rem;
+    margin-top: 10px;
 }
 
 /* HALAMAN KONFIRMASI */
-.konfirm-page {                            /* Pembungkus halaman terima kasih */
-    min-height: 100vh;                     /* Tinggi minimal = setinggi layar */
-    min-height: 100dvh; /* PERUBAHAN: tinggi layar HP yang akurat */
-    background: var(--mint);               /* Latar hijau mint */
-    display: grid;                         /* Pakai grid... */
-    place-items: center;                   /* ...agar kartu tepat di tengah layar */
-    padding: 20px;                         /* Jarak dalam */
+.konfirm-page {
+    /* Pembungkus halaman terima kasih */
+    min-height: 100vh;
+    /* Tinggi minimal = setinggi layar */
+    min-height: 100dvh;
+    /* PERUBAHAN: tinggi layar HP yang akurat */
+    background: var(--mint);
+    /* Latar hijau mint */
+    display: grid;
+    /* Pakai grid... */
+    place-items: center;
+    /* ...agar kartu tepat di tengah layar */
+    padding: 20px;
+    /* Jarak dalam */
 }
 
-.konfirm-card {                            /* Kartu putih berisi ucapan terima kasih */
-    background: #fff;                      /* Latar putih */
-    border-radius: 40px;                   /* Sudut sangat membulat */
-    padding: 60px 40px 40px;               /* Jarak dalam */
-    text-align: center;                    /* Tulisan di tengah */
-    max-width: 900px;                      /* Lebar maksimal */
-    width: 100%;                           /* Lebar penuh sampai batas maksimal */
+.konfirm-card {
+    /* Kartu putih berisi ucapan terima kasih */
+    background: #fff;
+    /* Latar putih */
+    border-radius: 40px;
+    /* Sudut sangat membulat */
+    padding: 60px 40px 40px;
+    /* Jarak dalam */
+    text-align: center;
+    /* Tulisan di tengah */
+    max-width: 900px;
+    /* Lebar maksimal */
+    width: 100%;
+    /* Lebar penuh sampai batas maksimal */
 }
 
-.konfirm-card h1 {                         /* Judul "Terima Kasih Atas Pesanan Anda!" */
-    font-size: clamp(2rem, 6vw, 4rem);     /* Ukuran menyesuaikan lebar layar */
-    color: var(--navy);                    
-    line-height: 1.15;                     
+.konfirm-card h1 {
+    /* Judul "Terima Kasih Atas Pesanan Anda!" */
+    font-size: clamp(2rem, 6vw, 4rem);
+    /* Ukuran menyesuaikan lebar layar */
+    color: var(--navy);
+    line-height: 1.15;
 }
 
-.button-wa {                               /* Tombol "Hubungi Kami Via Whatsapp" */
-    display: inline-flex;                  /* Ikon dan tulisan berjajar, lebar sesuai isi */
-    align-items: center;                   /* Sejajar di tengah secara vertikal */
-    gap: 16px;                             /* Jarak ikon ke tulisan */
-    border: 3px solid var(--navy);         /* Garis pinggir biru tua */
-    padding: 14px 26px;                    /* Jarak dalam */
-    margin: 34px 0 26px;                   /* Jarak atas 34px, bawah 26px */
-    color: #1b2a6b;                        /* Warna tulisan biru tua */
-    font-weight: 700;                      /* Huruf tebal */
-    font-size: clamp(.95rem, 2.4vw, 1.4rem); /* Ukuran menyesuaikan lebar layar */
-    text-align: left;                      /* Tulisan rata kiri */
-    text-decoration: none;                 /* Tanpa garis bawah */
+.button-wa {
+    /* Tombol "Hubungi Kami Via Whatsapp" */
+    display: inline-flex;
+    /* Ikon dan tulisan berjajar, lebar sesuai isi */
+    align-items: center;
+    /* Sejajar di tengah secara vertikal */
+    gap: 16px;
+    /* Jarak ikon ke tulisan */
+    border: 3px solid var(--navy);
+    /* Garis pinggir biru tua */
+    padding: 14px 26px;
+    /* Jarak dalam */
+    margin: 34px 0 26px;
+    /* Jarak atas 34px, bawah 26px */
+    color: #1b2a6b;
+    /* Warna tulisan biru tua */
+    font-weight: 700;
+    /* Huruf tebal */
+    font-size: clamp(.95rem, 2.4vw, 1.4rem);
+    /* Ukuran menyesuaikan lebar layar */
+    text-align: left;
+    /* Tulisan rata kiri */
+    text-decoration: none;
+    /* Tanpa garis bawah */
 }
 
-.button-wa i {                             /* Kotak ikon WhatsApp */
-    font-style: normal;                    /* Tidak miring */
-    background: #25d366;                 /* Hijau WhatsApp */
-    border-radius: 14px;                   /* Sudut membulat */
-    width: 60px;                           /* Lebar kotak */
-    height: 60px;                          /* Tinggi kotak */
-    display: grid;                         /* Pakai grid... */
-    place-items: center;                   /* ...agar ikon di tengah */
-    font-size: 1.8rem;                     /* Ukuran ikon */
-    flex-shrink: 0;                        /* Kotak tidak boleh mengecil */
+.button-wa i {
+    /* Kotak ikon WhatsApp */
+    font-style: normal;
+    /* Tidak miring */
+    background: #25d366;
+    /* Hijau WhatsApp */
+    border-radius: 14px;
+    /* Sudut membulat */
+    width: 60px;
+    /* Lebar kotak */
+    height: 60px;
+    /* Tinggi kotak */
+    display: grid;
+    /* Pakai grid... */
+    place-items: center;
+    /* ...agar ikon di tengah */
+    font-size: 1.8rem;
+    /* Ukuran ikon */
+    flex-shrink: 0;
+    /* Kotak tidak boleh mengecil */
 }
 
 /* RESPONSIVITAS TABLET */
-@media (max-width:900px) {                 /* Berlaku jika lebar layar 900px ke bawah (tablet / jendela laptop kecil) */
+@media (max-width:900px) {
 
-    .kartu-wrap,                           /* Kartu layanan... */
-    .cara {                                /* ...dan langkah cara pesan */
-        grid-template-columns: repeat(2, 1fr); /* Jadi dua kolom */
+    /* Berlaku jika lebar layar 900px ke bawah (tablet / jendela laptop kecil) */
+    .kartu-wrap,
+    /* Kartu layanan... */
+    .cara {
+        /* ...dan langkah cara pesan */
+        grid-template-columns: repeat(2, 1fr);
+        /* Jadi dua kolom */
     }
 
-    .poin {                                /* Empat poin Tentang Kami */
-        grid-template-columns: repeat(2, 1fr); 
-        margin-top: 40px;                  
+    .poin {
+        /* Empat poin Tentang Kami */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 40px;
     }
 
-    .alasan-list {                         /* Daftar alasan */
-        grid-template-columns: repeat(2, 1fr); 
-        gap: 12px 0;                       
+    .alasan-list {
+        /* Daftar alasan */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 0;
     }
 
-    .alasan-list div:nth-child(2n) {       /* Alasan urutan genap (kolom kanan) */
-        border: 0;                         
+    .alasan-list div:nth-child(2n) {
+        /* Alasan urutan genap (kolom kanan) */
+        border: 0;
     }
 
-    footer {                               /* Footer */
-        grid-template-columns: 1fr 1fr;    /* Jadi dua kolom */
+    footer {
+        /* Footer */
+        grid-template-columns: 1fr 1fr;
+        /* Jadi dua kolom */
     }
 
-    .footer-cta {                          /* Kotak Order Now */
-        grid-column: 1/-1;                 /* Membentang selebar semua kolom */
+    .footer-cta {
+        /* Kotak Order Now */
+        grid-column: 1/-1;
+        /* Membentang selebar semua kolom */
     }
 
-    .order-card {                          /* Kartu formulir pemesanan */
-        grid-template-columns: 1fr;        /* Jadi satu kolom (panel kiri di atas, formulir di bawah) */
-        gap: 0;                            
+    .order-card {
+        /* Kartu formulir pemesanan */
+        grid-template-columns: 1fr;
+        /* Jadi satu kolom (panel kiri di atas, formulir di bawah) */
+        gap: 0;
     }
 
-    .panel-kiri {                          /* Panel biru tua */
-        min-height: 500px;                 
+    .panel-kiri {
+        /* Panel biru tua */
+        min-height: 500px;
     }
 
-    .panel-kiri img {                      /* Foto di panel kiri */
-        height: 200px;                     
+    .panel-kiri img {
+        /* Foto di panel kiri */
+        height: 200px;
     }
 
-    .isi-formulir {                        /* Area formulir */
-        padding: 22px;                     
+    .isi-formulir {
+        /* Area formulir */
+        padding: 22px;
     }
 }
 
 /* RESPONSIVITAS HP */
-@media (max-width:560px) {                 /* Berlaku jika lebar layar 560px ke bawah (HP) */
+@media (max-width:560px) {
 
-    nav {                                  /* Menu navigasi */
-        gap: 12px;                         
+    /* Berlaku jika lebar layar 560px ke bawah (HP) */
+    nav {
+        /* Menu navigasi */
+        gap: 12px;
         font-size: .8rem;
     }
 
-    .hero {                                /* Bagian hero */
-        padding-top: 40px;                 
-        padding-left: 4%;                  
-        padding-right: 4%;                 
-        background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, .6)), url('images/vacuum1.png') center/cover; /* Lapisan putih transparan + foto latar */
+    .hero {
+        /* Bagian hero */
+        padding-top: 40px;
+        padding-left: 4%;
+        padding-right: 4%;
+        background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, .6)), url('images/vacuum1.png') center/cover;
+        /* Lapisan putih transparan + foto latar */
     }
 
-    .hero-ikon {                           /* Baris ikon di hero */
-        gap: 16px;                        
+    .hero-ikon {
+        /* Baris ikon di hero */
+        gap: 12px;
     }
 
-    .tentang p {                           /* Paragraf Tentang Kami */
-        text-align: left;                  
+    .hero-ikon div {
+        /* Diperkecil agar tiga poin muat satu baris */
+        width: 96px;
     }
 
-    .kartu-wrap {                          /* Pembungkus kartu layanan */
-        grid-template-columns: 1fr;        /* Satu kolom */
+    .tentang p {
+        /* Paragraf Tentang Kami */
+        text-align: left;
     }
 
-    .cara,                                 /* Langkah cara pesan... */
-    .alasan-list {                         /* ...dan daftar alasan */
-        grid-template-columns: 1fr 1fr;    /* Tetap dua kolom */
+    .kartu-wrap {
+        /* Pembungkus kartu layanan */
+        grid-template-columns: 1fr;
+        /* Satu kolom */
     }
 
-    .grid2 {                               /* Kolom isian formulir */
-        grid-template-columns: 1fr;        /* Satu kolom */
+    .cara,
+    /* Langkah cara pesan... */
+    .alasan-list {
+        /* ...dan daftar alasan */
+        grid-template-columns: 1fr 1fr;
+        /* Tetap dua kolom */
+    }
+
+    .grid2 {
+        /* Kolom isian formulir */
+        grid-template-columns: 1fr;
+        /* Satu kolom */
         grid-template-areas:
-            "nama"                         /* Urutan atas ke bawah: Nama */
-            "telepon"                      
-            "layanan"                      
-            "jumlah"                       
+            "nama"
+            /* Urutan atas ke bawah: Nama */
+            "telepon"
+            "layanan"
+            "jumlah"
             "tanggal"
-            "waktu"                        
-            "upload"                       
-            "alamat"                       
-            "pembayaran";                  
+            "waktu"
+            "upload"
+            "alamat"
+            "pembayaran";
     }
 
-    .pilih-layanan {                       /* Pilihan layanan */
-        grid-template-columns: 1fr 1fr;    /* Dua kolom (2 x 2) */
+    .pilih-layanan {
+        /* Pilihan layanan */
+        grid-template-columns: 1fr 1fr;
+        /* Dua kolom (2 x 2) */
     }
 
-    .alasan-list div {                     /* alasan */
-        border: 0;                         /* Tanpa garis pemisah */
+    .alasan-list div {
+        /* alasan */
+        border: 0;
+        /* Tanpa garis pemisah */
     }
 
-    footer {                               /* Footer */
-        grid-template-columns: 1fr;        /* Satu kolom */
+    footer {
+        /* Footer */
+        grid-template-columns: 1fr;
+        /* Satu kolom */
     }
 
-    .footer-cta {                          /* Kotak Order Now */
-        flex-direction: column;            
-        text-align: center;                
+    .footer-cta {
+        /* Kotak Order Now */
+        flex-direction: column;
+        text-align: center;
     }
 
-    .order-page {                          /* Halaman pemesanan */
-        padding: 25px 4% 40px;             
+    .order-page {
+        /* Halaman pemesanan */
+        padding: 25px 4% 40px;
     }
 
-    .order-card {                          /* Kartu formulir */
-        grid-template-columns: 1fr;        /* Satu kolom */
-        gap: 0;                           
-        padding: 5px;                      
-        border-radius: 18px;               
+    .order-card {
+        /* Kartu formulir */
+        grid-template-columns: 1fr;
+        /* Satu kolom */
+        gap: 0;
+        padding: 5px;
+        border-radius: 18px;
     }
 
-    .panel-kiri {                          /* Panel biru tua */
-        min-height: 480px;                 
-        padding: 24px 20px 0;              
+    .panel-kiri {
+        /* Panel biru tua */
+        min-height: 480px;
+        padding: 24px 20px 0;
     }
 
-    .panel-kiri img {                      /* Foto di panel kiri */
-        height: 170px;                     
+    .panel-kiri img {
+        /* Foto di panel kiri */
+        height: 170px;
     }
 
-    .isi-formulir {                        /* Area formulir */
-        padding: 22px 14px;                
+    .isi-formulir {
+        /* Area formulir */
+        padding: 22px 14px;
     }
 
-    .konfirm-card {                        /* Kartu terima kasih */
-        padding: 40px 18px;                
-        border-radius: 26px;               
+    .konfirm-card {
+        /* Kartu terima kasih */
+        padding: 40px 18px;
+        border-radius: 26px;
     }
 
-    .button-wa i {                         /* Kotak ikon WhatsApp */
-        width: 46px;                       
-        height: 46px;                      
+    .button-wa i {
+        /* Kotak ikon WhatsApp */
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* ==================== HALAMAN ULASAN (#ulasan) ==================== */
+#ulasan {
+    /* Pembungkus halaman ulasan (tampil lewat .view:target) */
+    --ul-bg: #eef5fd;
+    --ul-line: #cbd8ed;
+    --ul-emas: #f5b301;
+    --ul-error: #c0392b;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ul-bg);
+    color: var(--navy);
+}
+
+.ul-sr {
+    /* Teks khusus pembaca layar */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* Bar atas */
+.ul-bar {
+    background: var(--biru);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 4% 16px;
+    font-weight: 600;
+}
+
+.ul-bar a {
+    color: #fff;
+    font-size: .9rem;
+}
+
+/* Kartu */
+.ul-halaman {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 4% calc(48px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    gap: 22px;
+}
+
+.ul-kartu {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(18, 48, 107, .10);
+}
+
+.ul-kartu h1 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+
+.ul-kartu h2 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+}
+
+.ul-sub {
+    margin: 0 0 22px;
+    font-size: .95rem;
+    line-height: 1.5;
+}
+
+/* Isian formulir */
+.ul-field {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.ul-field>label,
+.ul-field>legend {
+    display: block;
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+.ul-field small {
+    font-weight: 400;
+    opacity: .8;
+}
+
+.ul-wajib {
+    color: var(--ul-error);
+}
+
+#ulasan input[type="text"],
+#ulasan textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--navy);
+    border: 1.5px solid var(--ul-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#ulasan input[type="text"]:focus,
+#ulasan textarea:focus {
+    outline: 2px solid var(--biru);
+    outline-offset: 1px;
+}
+
+.ul-baris-kecil {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.ul-hitung {
+    font-size: .8rem;
+    opacity: .7;
+    margin-left: auto;
+}
+
+.ul-error {
+    margin: 6px 0 0;
+    font-size: .85rem;
+    color: var(--ul-error);
+    min-height: 0;
+}
+
+.ul-error:empty {
+    display: none;
+}
+
+/* Bintang */
+.ul-bintang {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 6px;
+}
+
+.ul-bintang input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.ul-bintang label {
+    cursor: pointer;
+    line-height: 0;
+}
+
+.ul-bintang svg {
+    width: 42px;
+    height: 42px;
+    fill: #d5deec;
+    transition: fill .15s, transform .15s;
+}
+
+.ul-bintang label:hover svg,
+.ul-bintang label:hover~label svg,
+.ul-bintang input:checked~label svg {
+    fill: var(--ul-emas);
+}
+
+.ul-bintang label:hover svg {
+    transform: scale(1.12);
+}
+
+.ul-bintang input:focus-visible+label svg {
+    outline: 2px solid var(--biru);
+    border-radius: 6px;
+}
+
+.ul-label-bintang {
+    margin: 8px 0 0;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+/* Unggah gambar */
+.ul-unggah {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 2px dashed var(--biru);
+    border-radius: 10px;
+    color: var(--biru);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ul-unggah svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.ul-unggah:hover {
+    background: #f3faff;
+}
+
+.ul-pratinjau {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ul-pratinjau:empty {
+    display: none;
+}
+
+.ul-foto-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ul-bg);
+}
+
+.ul-foto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ul-foto-item button {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 48, 107, .85);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Tombol */
+.ul-tombol {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ul-tombol:hover {
+    background: #0d2352;
+}
+
+.ul-tombol:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.ul-sukses {
+    text-align: center;
+}
+
+/* Daftar ulasan */
+.ul-ringkas {
+    margin: 0 0 18px;
+    font-size: .95rem;
+}
+
+.ul-slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.ul-slider {
+    /* Baris ulasan yang bisa digeser ke samping */
+    display: flex;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 12px;
+}
+
+.ul-slider:focus-visible {
+    outline: 2px solid var(--biru);
+    border-radius: 10px;
+}
+
+.ul-panah {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ul-panah:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+.ul-petunjuk {
+    margin: 0;
+    text-align: center;
+    font-size: .8rem;
+    opacity: .7;
+}
+
+.ul-petunjuk:empty {
+    display: none;
+}
+
+.ul-item {
+    /* Satu kartu ulasan */
+    flex: 0 0 min(280px, 78%);
+    scroll-snap-align: start;
+    border: 1.5px solid var(--ul-line);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+}
+
+.ul-item.ul-baru {
+    border-color: var(--biru);
+    box-shadow: 0 0 0 3px rgba(30, 155, 224, .15);
+}
+
+.ul-lencana {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: var(--biru);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.ul-kepala {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ul-nama {
+    font-weight: 700;
+}
+
+.ul-tgl {
+    font-size: .8rem;
+    opacity: .7;
+}
+
+.ul-bintang-kecil {
+    display: inline-flex;
+    gap: 2px;
+    margin: 4px 0;
+}
+
+.ul-bintang-kecil svg {
+    width: 16px;
+    height: 16px;
+    fill: #d5deec;
+}
+
+.ul-bintang-kecil svg.ul-aktif {
+    fill: var(--ul-emas);
+}
+
+.ul-isi {
+    margin: 6px 0 0;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ul-foto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ul-foto img {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    .ul-panah {
+        display: none;
+    }
+
+    /* Di HP cukup digeser dengan jari */
+    .ul-kartu {
+        padding: 20px;
+    }
+
+    .ul-bintang svg {
+        width: 38px;
+        height: 38px;
     }
 }

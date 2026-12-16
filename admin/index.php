@@ -21,7 +21,6 @@ if (
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 </head>
 <body>
   <div class="app-shell">
@@ -67,46 +66,38 @@ if (
         </div>
 
         <div class="stats-grid">
-  <article class="stat-card stat-blue">
-    <div class="stat-icon">
-      <i class="fa-solid fa-receipt"></i>
-    </div>
-    <div>
-      <strong id="totalOrders"></strong>
-      <span>Total Pesanan</span>
-    </div>
-  </article>
+          <article class="stat-card stat-blue">
+            <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+            <div>
+              <strong id="totalOrders"></strong>
+              <span>Total Pesanan</span>
+            </div>
+          </article>
 
-  <article class="stat-card stat-orange">
-    <div class="stat-icon">
-      <i class="fa-regular fa-clock"></i>
-    </div>
-    <div>
-      <strong id="waitingOrders"></strong>
-      <span>Menunggu</span>
-    </div>
-  </article>
+          <article class="stat-card stat-orange">
+            <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <strong id="waitingOrders"></strong>
+              <span>Menunggu</span>
+            </div>
+          </article>
 
-  <article class="stat-card stat-sky">
-    <div class="stat-icon">
-      <i class="fa-solid fa-spinner"></i>
-    </div>
-    <div>
-      <strong id="processingOrders"></strong>
-      <span>Diproses</span>
-    </div>
-  </article>
+          <article class="stat-card stat-sky">
+            <div class="stat-icon"><i class="fa-solid fa-spinner"></i></div>
+            <div>
+              <strong id="processingOrders"></strong>
+              <span>Diproses</span>
+            </div>
+          </article>
 
-  <article class="stat-card stat-green">
-    <div class="stat-icon">
-      <i class="fa-solid fa-circle-check"></i>
-    </div>
-    <div>
-      <strong id="completedOrders"></strong>
-      <span>Selesai</span>
-    </div>
-  </article>
-</div>
+          <article class="stat-card stat-green">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <strong id="completedOrders"></strong>
+              <span>Selesai</span>
+            </div>
+          </article>
+        </div>
 
         <div class="dashboard-grid">
           <section class="panel recent-panel">
@@ -116,7 +107,12 @@ if (
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>ID</th><th>Pelanggan</th><th>Layanan</th><th>Status Invoice</th><th>Status Pengerjaan</th><th>Aksi</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Pelanggan</th><th>Layanan</th>
+                    <th>Status Invoice</th><th>Status Pengerjaan</th><th>Aksi</th>
+                  </tr>
+                </thead>
                 <tbody id="recentOrdersBody"></tbody>
               </table>
             </div>
@@ -153,10 +149,16 @@ if (
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>ID Pesanan</th><th>Nama Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Total</th><th>Status Invoice</th><th>Status Pengerjaan</th><th>Aksi</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th><th>Nama Pelanggan</th><th>Layanan</th><th>Tanggal</th>
+                  <th>Total</th><th>Status Invoice</th><th>Status Pengerjaan</th><th>Aksi</th>
+                </tr>
+              </thead>
               <tbody id="ordersBody"></tbody>
             </table>
           </div>
+          <div class="pager" id="pager-orders"></div>
           <p class="table-note" id="orderCount"></p>
         </section>
       </section>
@@ -183,10 +185,16 @@ if (
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nama Pelanggan</th><th>WhatsApp</th><th>Alamat</th><th>Jumlah Pesanan</th><th>Riwayat Pemesanan</th><th>Aksi</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Nama Pelanggan</th><th>WhatsApp</th><th>Alamat</th>
+                  <th>Jumlah Pesanan</th><th>Riwayat Pemesanan</th><th>Aksi</th>
+                </tr>
+              </thead>
               <tbody id="customersBody"></tbody>
             </table>
           </div>
+          <div class="pager" id="pager-customers"></div>
           <p class="table-note" id="customerCount"></p>
         </section>
       </section>
